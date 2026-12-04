@@ -731,37 +731,6 @@ function renderAdmin(){
  renderAdminLeaders();
 }
 
-function renderAdminGames(){
- $("adminGames").innerHTML=games.filter(g=>!defaultGames.some(d=>d.id===g.id)).map(g=>`
-  <div class="admin-row">
-   <span>${safe(g.name)}</span>
-   <button class="btn delete-game" data-id="${safe(g.id)}">Удалить</button>
-  </div>
- `).join("");
-
- $("adminGames").querySelectorAll(".delete-game").forEach(b=>{
-  b.onclick=()=>deleteGame(b.dataset.id);
- });
-}
-
-function renderAdminCategories(){
- if(!isAdmin)return;
- const gid=$("categoryGame").value||games[0]?.id;
- const list=categories.filter(c=>c.gameId===gid);
-
- $("adminCategories").innerHTML=list.map(c=>`
-  <div class="admin-row">
-   <span>${safe(c.name)}</span>
-   <button class="btn del-cat" data-id="${safe(c.id)}">Удалить</button>
-  </div>
- `).join("");
-
- $("adminCategories").querySelectorAll(".del-cat").forEach(b=>{
-  b.onclick=()=>deleteCategory(b.dataset.id);
- });
-}
-
-
 function renderAdminProducts(){
  if(!isAdmin)return;
 
@@ -770,7 +739,6 @@ function renderAdminProducts(){
    <div>
     <b>${safe(p.name)}</b>
     <div class="small">${money(p.price)}</div>
-
     <label class="small">Порядок товара:</label>
     <input
      class="field product-order"
@@ -781,12 +749,10 @@ function renderAdminProducts(){
      data-id="${safe(p.id)}"
      style="width:100px"
     >
-
     <button class="btn-blue save-product-order" data-id="${safe(p.id)}">
      Сохранить порядок
     </button>
    </div>
-
    <button class="btn del-product" data-id="${safe(p.id)}">
     Удалить
    </button>
@@ -810,64 +776,6 @@ function renderAdminProducts(){
     toast("Порядок товара сохранён!");
    }catch(err){
     toast("Ошибка: "+err.message);
-   }
-  };
- });
-
- $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
-  b.onclick=()=>deleteProduct(b.dataset.id);
- });
-}
-   const order=Number(input?.value);
-
-   if(!Number.isInteger(order)||order<1){
-    return toast("Укажи правильный номер");
-   }
-
-   try{
-    await setDoc(doc(db,"products",id),{order:order},{merge:true});
-    toast("Порядок товара сохранён!");
-   }catch(err){
-    toast("Ошибка: "+err.message);
-   }
-  };
- });
-
- $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
-  b.onclick=()=>deleteProduct(b.dataset.id);
- });
-}
-
-    <button
-     class="btn-blue save-product-order"
-     data-id="${safe(p.id)}"
-    >Сохранить порядок</button>
-   </div>
-
-   <button class="btn del-product" data-id="${safe(p.id)}">
-    Удалить
-   </button>
-  </div>
- `).join("");
-
- $("adminProducts").querySelectorAll(".save-product-order").forEach(b=>{
-  b.onclick=async()=>{
-   const id=b.dataset.id;
-   const input=$("adminProducts").querySelector(
-    `.product-order[data-id="${id}"]`
-   );
-
-   const order=Number(input.value);
-
-   if(!Number.isInteger(order)||order<1){
-    return toast("Укажи правильный номер");
-   }
-
-   try{
-    await updateDoc(doc(db,"products",id),{order});
-    toast("Порядок сохранён");
-   }catch(err){
-    toast(err.message);
    }
   };
  });
@@ -894,6 +802,7 @@ function renderAdminOrders(){
  });
 }
 
+ 
 function renderAdminReviews(){
  $("adminReviews").innerHTML=isAdmin?reviews.map(r=>`
   <div class="admin-row">
