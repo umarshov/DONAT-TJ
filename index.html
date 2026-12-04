@@ -19,7 +19,16 @@ header{height:68px;background:#111;border-bottom:1px solid #292929;display:flex;
 .btn:hover{background:#ff4141}
 .btn2{background:#292929;color:white;padding:11px 15px;border-radius:9px}
 .layout{display:grid;grid-template-columns:210px 1fr;max-width:1450px;margin:auto;min-height:85vh}
-aside{padding:20px 12px;background:#101010;border-right:1px solid #292929}
+aside{
+  padding:20px 12px;
+  background:#101010;
+  border-right:1px solid #292929;
+  position:sticky;
+  top:68px;
+  height:calc(100vh - 68px);
+  overflow-y:auto;
+  align-self:start;
+}
 .nav{display:block;width:100%;padding:13px;text-align:left;background:transparent;color:#ddd;border-radius:8px;margin:4px 0}
 .nav:hover,.nav.active{background:#351313;color:white}
 main{padding:25px;min-width:0}
