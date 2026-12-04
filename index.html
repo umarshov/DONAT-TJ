@@ -617,7 +617,8 @@ const rating=Number(document.getElementById("reviewRating").value),textValue=doc
 if(!textValue)return;
 try{
 await addDoc(collection(db,"reviews"),{userId:currentUser.uid,userName:currentUser.displayName||"Покупатель",rating,text:textValue,status:"approved",createdAt:serverTimestamp()});
-e.target.reset();alert("Спасибо! Отзыв отправлен на проверку.");
+e.target.reset();
+alert("Спасибо! Отзыв опубликован.");
 }catch(err){alert("Ошибка: "+err.message);}
 });
 function loadPublicReviews(){
