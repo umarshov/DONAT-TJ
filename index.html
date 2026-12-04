@@ -213,19 +213,88 @@ measurementId:"G-S687CHHCC5"
 const ADMIN_EMAIL="akhmedhalimov649@gmail.com";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),provider=new GoogleAuthProvider();
 
-const DEFAULT_GAMES=[
-{id:"pubg",name:"PUBG MOBILE",category:"shooters",description:"UC, ваучеры, Prime и наборы"},
-{id:"freefire",name:"FREE FIRE",category:"shooters",description:"Алмазы, ваучеры, пропуск и подписки"},
-{id:"standoff2",name:"STANDOFF 2",category:"shooters",description:"Золото и игровые предложения"},
-{id:"mobilelegends",name:"MOBILE LEGENDS",category:"moba",description:"Алмазы и пропуски"},
-{id:"steam",name:"STEAM WALLET",category:"other",description:"Пополнение Steam Wallet"},
-{id:"telegramstars",name:"TELEGRAM STARS",category:"other",description:"Звёзды Telegram"},
-{id:"genshin",name:"GENSHIN IMPACT",category:"rpg",description:"Кристаллы и Blessing"},
-{id:"roblox",name:"ROBLOX",category:"other",description:"Robux и подарочные карты"},
-{id:"clashofclans",name:"CLASH OF CLANS",category:"moba",description:"Ресурсы и пропуски"},
-{id:"clashroyale",name:"CLASH ROYALE",category:"moba",description:"Гемы и предложения"},
-{id:"brawlstars",name:"BRAWL STARS",category:"moba",description:"Гемы и наборы"}
+const DEFAULT_GAMES = [
+  {
+    id:"pubg", name:"PUBG MOBILE", category:"shooters",
+    description:"UC, ваучеры, Prime и наборы",
+    emoji:"🎮",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/pubg/siskiLogoPubg.webp"
+  },
+  {
+    id:"freefire", name:"FREE FIRE", category:"shooters",
+    description:"Алмазы, ваучеры, пропуск и подписки",
+    emoji:"🔥",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/free-fire/logo.webp"
+  },
+  {
+    id:"standoff2", name:"STANDOFF 2", category:"shooters",
+    description:"Золото и игровые предложения",
+    emoji:"🔫",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp"
+  },
+  {
+    id:"mobilelegends", name:"MOBILE LEGENDS", category:"moba",
+    description:"Алмазы и пропуски",
+    emoji:"⚔️",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/mobile-legends/logo.webp"
+  },
+  {
+    id:"steam", name:"STEAM WALLET", category:"other",
+    description:"Пополнение Steam Wallet",
+    emoji:"🎮",
+    image:"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop"
+  },
+  {
+    id:"telegramstars", name:"TELEGRAM STARS", category:"other",
+    description:"Звёзды Telegram",
+    emoji:"⭐",
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVd61WWKiZEZd76iPC6U-cmVidTNDa10_Qr66B4-MQdw&s=10"
+  },
+  {
+    id:"genshin", name:"GENSHIN IMPACT", category:"rpg",
+    description:"Кристаллы и Blessing",
+    emoji:"✨",
+    image:"https://cdn-v2.kupikod.com/gold/main/game-list/genshin.png"
+  },
+  {
+    id:"roblox", name:"ROBLOX", category:"other",
+    description:"Robux и подарочные карты",
+    emoji:"🧱",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/roblox/logo.webp"
+  },
+  {
+    id:"clashofclans", name:"CLASH OF CLANS", category:"moba",
+    description:"Ресурсы и пропуски",
+    emoji:"🏰",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp"
+  },
+  {
+    id:"clashroyale", name:"CLASH ROYALE", category:"moba",
+    description:"Гемы и предложения",
+    emoji:"👑",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp"
+  },
+  {
+    id:"brawlstars", name:"BRAWL STARS", category:"moba",
+    description:"Гемы и наборы",
+    emoji:"⭐",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp"
+  }
 ];
+
+const DEFAULT_CATEGORIES = {
+  pubg:["UC","Ваучеры","Prime"],
+  freefire:["Алмазы","Ваучеры","Пропуск"],
+  standoff2:["Золото"],
+  mobilelegends:["Алмазы","Пропуски"],
+  steam:["Steam Wallet"],
+  telegramstars:["Telegram Stars"],
+  genshin:["Кристаллы","Blessing"],
+  roblox:["Robux","Подарочные карты"],
+  clashofclans:["Золото","Кристаллы"],
+  clashroyale:["Гемы"],
+  brawlstars:["Гемы"]
+};
 const DEFAULT_GAMES = [
   {id:"pubg",name:"PUBG MOBILE",category:"shooters",description:"UC PUBG Mobile",emoji:"🎮",image:""},
   {id:"freefire",name:"FREE FIRE",category:"shooters",description:"Алмазы Free Fire",emoji:"🔥",image:""},
