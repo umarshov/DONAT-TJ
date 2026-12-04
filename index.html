@@ -999,6 +999,36 @@ window.moderateReview=async(id,status)=>{
 if(!isAdmin)return;
 try{await updateDoc(doc(db,"reviews",id),{status});await loadAdminReviews();}catch(e){alert(e.message);}
 };
+
+function renderProducts(){
+  const box = document.getElementById("productsList");
+  if(!box) return;
+
+  const filtered = activeCategory === "all"
+    ? products
+    : products.filter(p => p.categoryId === activeCategory);
+
+  if(!filtered.length){
+    box.innerHTML = "<p class='muted'>В этой категории пока нет товаров.</p>";
+    return;
+  }
+
+  box.innerHTML = filtered.map(p => {
+    const category = categories.find(c => c.id === p.categoryId);
+
+    return `<div class="product">
+      ${p.image ? `<img class="product-image" src="${safe(p.image)}" alt="${safe(p.name)}">` : ""}
+      <h3>${safe(p.name)}</h3>
+      <p>${safe(category?.name || "Без категории")}</p>
+      <div class="price">${money(p.price)}</div>
+      <button class="btn" onclick="addToCart('${safe(p.id)}')">Добавить в корзину</button>
+      ${isAdmin ? `<div class="admin-actions">
+        <button class="btn2" onclick="editProduct('${safe(p.id)}')">Изменить</button>
+        <button class="remove" onclick="deleteProduct('${safe(p.id)}')">Удалить</button>
+      </div>` : ""}
+    </div>`;
+  }).join("");
+}
 window.deleteReview=async id=>{
 if(!isAdmin||!confirm("Удалить отзыв?"))return;
 try{await deleteDoc(doc(db,"reviews",id));await loadAdminReviews();}catch(e){alert(e.message);}
