@@ -252,7 +252,19 @@ window.showCart=()=>{showOnly("cartPage");renderCart()};
 window.closeModal=()=>$("modalBackdrop").classList.remove("open");
 function openModal(title,html){$("modalTitle").textContent=title;$("modalContent").innerHTML=html;$("modalBackdrop").classList.add("open")}
 async function readCol(name){try{let s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.error(name,e);return[]}}
-function allGames(){return[...DEFAULT_GAMES.map(g=>({...g,...(games.find(x=>x.id===g.id)||{})})),...games.filter(g=>!DEFAULT_GAMES.some(d=>d.id===g.id))]}
+function allGames(){
+  return [
+    ...DEFAULT_GAMES.map(g => {
+      const saved = games.find(x => x.id === g.id) || {};
+      return {
+        ...g,
+        ...saved,
+        category: saved.category || g.category || "other"
+      };
+    }),
+    ...games.filter(g => !DEFAULT_GAMES.some(d => d.id === g.id))
+  ];
+}
 async function loadAll(){
   const names = ["games","products","banners","tournaments","discounts","leaderboard","gameCategories"];
   const data = await Promise.all(names.map(readCol));
