@@ -609,7 +609,10 @@ function renderCategories(){
 
 function renderProducts(){
  if(!currentGame)return;
- let list=products.filter(p=>p.gameId===currentGame.id);
+ let list=products
+   .filter(p=>p.gameId===currentGame.id)
+   .sort((a,b)=>Number(a.price)-Number(b.price));
+
  if(activeCategory!=="all")list=list.filter(p=>p.categoryId===activeCategory);
 
  $("productsList").innerHTML=list.length?list.map(p=>`
