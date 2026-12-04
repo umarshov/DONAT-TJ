@@ -349,18 +349,22 @@ import {getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,
  query,orderBy,serverTimestamp,updateDoc}
  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-/* 1. ВСТАВЬ СВОЙ FIREBASE CONFIG */
-const firebaseConfig={
- apiKey:"ВСТАВЬ_API_KEY",
- authDomain:"ВСТАВЬ_AUTH_DOMAIN",
- projectId:"donat-tj",
- storageBucket:"ВСТАВЬ_STORAGE_BUCKET",
- messagingSenderId:"ВСТАВЬ_MESSAGING_SENDER_ID",
- appId:"ВСТАВЬ_APP_ID"
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBcsy7oxudekm5nphfgsirk6kTRGbOlOhA",
+  authDomain: "donat-tj.firebaseapp.com",
+  projectId: "donat-tj",
+  storageBucket: "donat-tj.firebasestorage.app",
+  messagingSenderId: "386419615115",
+  appId: "1:386419615115:web:0ff20ddecb7019bfbcbb8e",
+  measurementId: "G-S687CHHCC5"
 };
 
+firebase.initializeApp(firebaseConfig);
+
+
 /* 2. ВСТАВЬ EMAIL АДМИНИСТРАТОРА */
-const ADMIN_EMAILS=["ВСТАВЬ_СВОЙ_EMAIL"];
+const ADMIN_EMAILS=["akhmedhalimov649@gmail.com"];
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
