@@ -1054,40 +1054,35 @@ $("productForm").addEventListener("submit",async e=>{
  if(!isAdmin)return;
 
  const price=Number($("productPrice").value);
- if(!Number.isFinite(price)||price<0)return toast("Проверь цену");
+ const order=Number($("productOrder").value);
+
+ if(!Number.isFinite(price)||price<0)
+  return toast("Проверь цену");
+
+ if(!Number.isInteger(order)||order<1)
+  return toast("Укажи правильный порядок");
 
  try{
   const id="prod_"+crypto.randomUUID();
+
   await setDoc(doc(db,"products",id),{
    gameId:$("productGame").value,
    categoryId:$("productCategory").value,
    name:$("productName").value.trim(),
    price,
+   order,
    image:$("productImage").value.trim(),
    badge:$("productBadge").value.trim(),
    createdAt:serverTimestamp()
   });
+
   e.target.reset();
+  $("productOrder").value=1;
   fillProductCategories();
   toast("Товар добавлен");
- }catch(err){toast(err.message)}
-});
-
-/* Добавление турнира или скидки */
-$("eventForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!isAdmin)return;
-
- try{
-  await addDoc(collection(db,"events"),{
-   type:$("eventType").value,
-   title:$("eventTitle").value.trim(),
-   description:$("eventDescription").value.trim(),
-   createdAt:serverTimestamp()
-  });
-  e.target.reset();
-  toast("Событие добавлено");
- }catch(err){toast(err.message)}
+ }catch(err){
+  toast(err.message);
+ }
 });
 
 /* Отправка отзыва */
