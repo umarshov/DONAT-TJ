@@ -33,6 +33,57 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{width:100%;max-width:500px;background:#151a25;border:1px solid #3a455b;border-radius:16px;padding:20px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#30394b;color:white;border-radius:8px;padding:8px 12px}.hidden{display:none!important}
 #toast{display:none;position:fixed;right:18px;bottom:18px;z-index:120;max-width:min(420px,calc(100vw - 36px));padding:13px 17px;background:#202b40;border:1px solid #45618f;border-radius:10px;color:white;box-shadow:0 10px 35px #0008}
 .official-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 30px}.official-card{background:linear-gradient(145deg,#171b2d,#101321);border:1px solid #303954;border-radius:18px;padding:20px;transition:.25s}.official-card:hover{transform:translateY(-5px);border-color:#287bff;box-shadow:0 10px 30px #287bff22}.official-icon{font-size:38px;margin-bottom:12px}.official-card h3{margin:0 0 8px}.official-card p{color:#aab3c8;font-size:13px;min-height:38px}.official-link{display:inline-block;margin-top:12px;padding:10px 16px;background:#287bff;color:white;border-radius:10px;font-weight:700;font-size:13px}
+/* РЕКЛАМНЫЕ БАННЕРЫ */
+.ads-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:15px;
+  margin:18px 0 28px;
+}
+.ad-card{
+  position:relative;
+  min-height:190px;
+  overflow:hidden;
+  border:1px solid #39445e;
+  border-radius:16px;
+  background:linear-gradient(120deg,#241323,#101c36);
+}
+.ad-card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  opacity:.72;
+}
+.ad-content{
+  position:absolute;
+  inset:0;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  background:linear-gradient(0deg,#080a10ee,transparent 90%);
+}
+.ad-content h3{
+  font-size:22px;
+  margin:0 0 7px;
+}
+.ad-content p{
+  font-size:13px;
+  color:#d0d5e1;
+  margin:0 0 12px;
+}
+.ad-label{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#090b11cc;
+  border:1px solid #ffffff33;
+  padding:5px 9px;
+  border-radius:6px;
+  font-size:10px;
+  letter-spacing:1px;
+}
 @media(max-width:850px){.sidebar{width:220px;transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobile-menu{display:block}.hero{padding:25px}.hero-art{font-size:65px}}
 @media(max-width:560px){.content{padding:18px 13px 50px}.topbar{padding:0 12px}.top-actions{gap:5px}.top-btn,.primary{padding:9px;font-size:11px}.hero{min-height:270px}.hero-art{display:none}.grid-two{grid-template-columns:1fr}.games,.products,.info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-cover{height:100px}.game-info{padding:9px}.game-info h3{font-size:12px}.product-card{padding:8px}.product-image{height:90px}.category-btn{padding:6px 10px;font-size:11px}.section-head h2{font-size:18px}}
 </style>
