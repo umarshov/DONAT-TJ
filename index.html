@@ -112,6 +112,59 @@ footer{padding:25px;text-align:center;color:#758096;border-top:1px solid var(--b
 .category-btn{padding:6px 10px;font-size:11px}
 .section-head h2{font-size:18px}
 }
+/* Официальные сайты */
+.official-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin:20px 0 30px;
+}
+
+.official-card{
+  background:linear-gradient(145deg,#171b2d,#101321);
+  border:1px solid #303954;
+  border-radius:18px;
+  padding:20px;
+  transition:.25s;
+}
+
+.official-card:hover{
+  transform:translateY(-5px);
+  border-color:#287bff;
+  box-shadow:0 10px 30px #287bff22;
+}
+
+.official-icon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.official-card h3{
+  margin:0 0 8px;
+  color:white;
+}
+
+.official-card p{
+  color:#aab3c8;
+  font-size:13px;
+  min-height:38px;
+}
+
+.official-link{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 16px;
+  background:#287bff;
+  color:white;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+}
+
+.official-link:hover{
+  background:#155ed0;
+}
 </style>
 </head>
 <body>
