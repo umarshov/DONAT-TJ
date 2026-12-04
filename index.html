@@ -763,12 +763,62 @@ function renderAdminCategories(){
 
 function renderAdminProducts(){
  if(!isAdmin)return;
+
  $("adminProducts").innerHTML=products.map(p=>`
   <div class="admin-row">
-   <span>${safe(p.name)} · ${money(p.price)}</span>
-   <button class="btn del-product" data-id="${safe(p.id)}">Удалить</button>
+   <div>
+    <b>${safe(p.name)}</b>
+    <div class="small">${money(p.price)}</div>
+
+    <label class="small">Порядок товара:</label>
+    <input
+     class="field product-order"
+     type="number"
+     min="1"
+     step="1"
+     value="${Number(p.order)||999}"
+     data-id="${safe(p.id)}"
+     style="width:100px"
+    >
+
+    <button
+     class="btn-blue save-product-order"
+     data-id="${safe(p.id)}"
+    >Сохранить порядок</button>
+   </div>
+
+   <button class="btn del-product" data-id="${safe(p.id)}">
+    Удалить
+   </button>
   </div>
  `).join("");
+
+ $("adminProducts").querySelectorAll(".save-product-order").forEach(b=>{
+  b.onclick=async()=>{
+   const id=b.dataset.id;
+   const input=$("adminProducts").querySelector(
+    `.product-order[data-id="${id}"]`
+   );
+
+   const order=Number(input.value);
+
+   if(!Number.isInteger(order)||order<1){
+    return toast("Укажи правильный номер");
+   }
+
+   try{
+    await updateDoc(doc(db,"products",id),{order});
+    toast("Порядок сохранён");
+   }catch(err){
+    toast(err.message);
+   }
+  };
+ });
+
+ $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
+  b.onclick=()=>deleteProduct(b.dataset.id);
+ });
+}
 
  $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
   b.onclick=()=>deleteProduct(b.dataset.id);
