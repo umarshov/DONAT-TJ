@@ -771,16 +771,52 @@ function renderAdminProducts(){
     <div class="small">${money(p.price)}</div>
 
     <label class="small">Порядок товара:</label>
-  <input
-  class="field"
-  id="productOrder"
-  type="number"
-  min="1"
-  step="1"
-  value="1"
-  placeholder="Порядок товара (1, 2, 3...)"
-  required
->
+    <input
+     class="field product-order"
+     type="number"
+     min="1"
+     step="1"
+     value="${Number(p.order)||999}"
+     data-id="${safe(p.id)}"
+     style="width:100px"
+    >
+
+    <button class="btn-blue save-product-order" data-id="${safe(p.id)}">
+     Сохранить порядок
+    </button>
+   </div>
+
+   <button class="btn del-product" data-id="${safe(p.id)}">
+    Удалить
+   </button>
+  </div>
+ `).join("");
+
+ $("adminProducts").querySelectorAll(".save-product-order").forEach(b=>{
+  b.onclick=async()=>{
+   const id=b.dataset.id;
+   const input=$("adminProducts").querySelector(
+    `.product-order[data-id="${id}"]`
+   );
+   const order=Number(input?.value);
+
+   if(!Number.isInteger(order)||order<1){
+    return toast("Укажи правильный номер");
+   }
+
+   try{
+    await setDoc(doc(db,"products",id),{order:order},{merge:true});
+    toast("Порядок товара сохранён!");
+   }catch(err){
+    toast("Ошибка: "+err.message);
+   }
+  };
+ });
+
+ $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
+  b.onclick=()=>deleteProduct(b.dataset.id);
+ });
+}
 
     <button
      class="btn-blue save-product-order"
