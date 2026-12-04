@@ -523,6 +523,7 @@ alert("Заявка сохранена! Напиши поддержке для �
 });
 
 /* Администратор: заказы и статусы */
+let stopOrdersListener = null;
 window.loadOrders=async function(){
 if(!isAdmin)return;
 const box=document.getElementById("ordersList");box.innerHTML="<p class='muted'>Загрузка...</p>";
