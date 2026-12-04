@@ -254,11 +254,25 @@ function openModal(title,html){$("modalTitle").textContent=title;$("modalContent
 async function readCol(name){try{let s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.error(name,e);return[]}}
 function allGames(){return[...DEFAULT_GAMES.map(g=>({...g,...(games.find(x=>x.id===g.id)||{})})),...games.filter(g=>!DEFAULT_GAMES.some(d=>d.id===g.id))]}
 async function loadAll(){
-const names=["games","products","banners","tournaments","discounts","leaderboard","gameCategories"];
-const data=await Promise.all(names.map(readCol));
-[games,products,banners,tournaments,discounts,leaderboard,gameCategories]=data;
-try{let s=await getDocs(query(collection(db,"reviews"),where("approved","==",true)));reviews=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){reviews=[]}
-renderHome();
+  const names = ["games","products","banners","tournaments","discounts","leaderboard","gameCategories"];
+  const data = await Promise.all(names.map(readCol));
+
+  [games,products,banners,tournaments,discounts,leaderboard,gameCategories] = data;
+
+  if (!games || games.length === 0) {
+    games = DEFAULT_GAMES;
+  }
+
+  try {
+    let s = await getDocs(
+      query(collection(db,"reviews"),where("approved","==",true))
+    );
+    reviews = s.docs.map(d => ({id:d.id,...d.data()}));
+  } catch(e) {
+    reviews = [];
+  }
+
+  renderHome();
 }
 function renderHome(){
 const list=allGames().filter(g=>(selectedCategory==="all"||g.category===selectedCategory)&&g.name.toLowerCase().includes(searchText));
