@@ -608,26 +608,34 @@ function renderCategories(){
 }
 
 function renderProducts(){
- if(!currentGame)return;
- let list=products
-   .filter(p=>p.gameId===currentGame.id)
-   .sort((a,b)=>Number(a.price)-Number(b.price));
+  if(!currentGame)return;
 
- if(activeCategory!=="all")list=list.filter(p=>p.categoryId===activeCategory);
+  let list=products.filter(p=>p.gameId===currentGame.id);
 
- $("productsList").innerHTML=list.length?list.map(p=>`
-  <article class="product-card">
-   <img class="product-image" src="${safe(p.image||"https://placehold.co/300x180/191d28/ffffff?text=DONAT+TJ")}" alt="${safe(p.name)}" loading="lazy">
-   ${p.badge?`<span class="badge">${safe(p.badge)}</span>`:""}
-   <h3>${safe(p.name)}</h3>
-   <div class="price">${money(p.price)}</div>
-   <button class="primary add-cart" data-id="${safe(p.id)}" style="width:100%">В корзину</button>
-  </article>
- `).join(""):"<div class='empty'>В этой категории пока нет товаров.</div>";
+  if(activeCategory!=="all"){
+    list=list.filter(p=>p.categoryId===activeCategory);
+  }
 
- $("productsList").querySelectorAll(".add-cart").forEach(b=>{
-  b.onclick=()=>addToCart(b.dataset.id);
- });
+  // Сортировка от дешёвого товара к дорогому
+  list.sort((a,b)=>{
+    const priceA=parseFloat(String(a.price).replace(/[^\d.,]/g,"").replace(",", ".")) || 0;
+    const priceB=parseFloat(String(b.price).replace(/[^\d.,]/g,"").replace(",", ".")) || 0;
+    return priceA-priceB;
+  });
+
+  $("productsList").innerHTML=list.length?list.map(p=>`
+    <article class="product-card">
+      <img class="product-image" src="${safe(p.image||"https://placehold.co/300x180/191d28/ffffff?text=DONAT+TJ")}" alt="${safe(p.name)}" loading="lazy">
+      ${p.badge?`<span class="badge">${safe(p.badge)}</span>`:""}
+      <h3>${safe(p.name)}</h3>
+      <div class="price">${money(p.price)}</div>
+      <button class="primary add-cart" data-id="${safe(p.id)}" style="width:100%">В корзину</button>
+    </article>
+  `).join(""):"<div class='empty'>В этой категории пока нет товаров.</div>";
+
+  $("productsList").querySelectorAll(".add-cart").forEach(b=>{
+    b.onclick=()=>addToCart(b.dataset.id);
+  });
 }
 
 function addToCart(id){
