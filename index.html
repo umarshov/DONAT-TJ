@@ -524,21 +524,84 @@ alert("Заявка сохранена! Напиши поддержке для �
 
 /* Администратор: заказы и статусы */
 let stopOrdersListener = null;
+
 window.loadOrders=async function(){
 if(!isAdmin)return;
-const box=document.getElementById("ordersList");box.innerHTML="<p class='muted'>Загрузка...</p>";
-try{
-const snap=await getDocs(collection(db,"orders"));
-if(snap.empty){box.innerHTML="<p class='muted'>Заказов пока нет.</p>";return;}
-const docs=snap.docs.sort((a,b)=>{
-const ta=a.data().createdAt?.toMillis?.()||0,tb=b.data().createdAt?.toMillis?.()||0;return tb-ta;
+
+const box=document.getElementById("ordersList");
+box.innerHTML="<p class='muted'>Загрузка...</p>";
+
+if(stopOrdersListener)stopOrdersListener();
+
+if("Notification" in window && Notification.permission==="default"){
+  Notification.requestPermission().catch(()=>{});
+}
+
+let firstOrdersSnapshot=true;
+
+stopOrdersListener=onSnapshot(collection(db,"orders"),snap=>{
+
+  if(!firstOrdersSnapshot){
+    snap.docChanges().forEach(change=>{
+      if(change.type==="added"){
+        if("Notification" in window && Notification.permission==="granted"){
+          new Notification("DONAT TJ",{
+            body:"Поступил новый заказ! Проверь админ-панель."
+          });
+        }else{
+          alert("DONAT TJ: поступил новый заказ!");
+        }
+      }
+    });
+  }
+
+  firstOrdersSnapshot=false;
+
+  if(snap.empty){
+    box.innerHTML="<p class='muted'>Заказов пока нет.</p>";
+    return;
+  }
+
+  const docs=snap.docs.sort((a,b)=>{
+    const ta=a.data().createdAt?.toMillis?.()||0;
+    const tb=b.data().createdAt?.toMillis?.()||0;
+    return tb-ta;
+  });
+
+  box.innerHTML=docs.map(d=>{
+    const o=d.data();
+    const items=(o.items||[]).map(x=>
+      `${safe(x.game)} — ${safe(x.name)} (${money(x.price)})`
+    ).join("<br>");
+
+    return `<div class="cart-item">
+      <div>
+        <b>${safe(o.customerName||"Покупатель")}</b><br>
+        <span class="small">ID игрока: ${safe(o.playerId||"не указан")}</span><br>
+        ${items}<br>
+        <b>Итого: ${money(o.total)}</b><br>
+        <span class="small">Статус: ${safe(o.status||"Новая заявка")}</span><br>
+        <span class="small">Заказ: ${safe(d.id)}</span>
+      </div>
+      <div>
+        <select class="field" id="status-${safe(d.id)}">
+          <option ${o.status==="Новая заявка"?"selected":""}>Новая заявка</option>
+          <option ${o.status==="В обработке"?"selected":""}>В обработке</option>
+          <option ${o.status==="Подтверждён"?"selected":""}>Подтверждён</option>
+          <option ${o.status==="Отклонён"?"selected":""}>Отклонён</option>
+        </select>
+        <button class="btn" onclick="changeOrderStatus('${safe(d.id)}')">
+          Сохранить статус
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+
+},e=>{
+  box.innerHTML="<p class='muted'>Ошибка: "+safe(e.message)+"</p>";
 });
-box.innerHTML=docs.map(d=>{
-const o=d.data(),items=(o.items||[]).map(x=>`${safe(x.game)} — ${safe(x.name)} (${money(x.price)})`).join("<br>");
-return `<div class="cart-item"><div><b>${safe(o.customerName||"Покупатель")}</b><br><span class="small">ID игрока: ${safe(o.playerId||"не указан")}</span><br>${items}<br><b>Итого: ${money(o.total)}</b><br><span class="small">Статус: ${safe(o.status||"Новая заявка")}</span><br><span class="small">Заказ: ${safe(d.id)}</span></div><div><select class="field" id="status-${safe(d.id)}"><option ${o.status==="Новая заявка"?"selected":""}>Новая заявка</option><option ${o.status==="В обработке"?"selected":""}>В обработке</option><option ${o.status==="Подтверждён"?"selected":""}>Подтверждён</option><option ${o.status==="Отклонён"?"selected":""}>Отклонён</option></select><button class="btn" onclick="changeOrderStatus('${safe(d.id)}')">Сохранить статус</button></div></div>`;
-}).join("");
-}catch(e){box.innerHTML="<p class='muted'>Ошибка: "+safe(e.message)+"</p>";}
 };
+
 
 window.changeOrderStatus=async id=>{
 if(!isAdmin)return;
