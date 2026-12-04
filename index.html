@@ -203,80 +203,118 @@ footer{padding:25px;text-align:center;color:#758096;border-top:1px solid var(--b
 </header>
 
 <main class="content">
-<section class="section">
-  <h2>🌐 Игры и программы</h2>
-  <p class="muted">Полезные официальные сайты</p>
-
-  <div class="official-grid">
-
-    <div class="official-card">
-      <div class="official-icon">🎮</div>
-      <h3>Steam</h3>
-      <p>Игры и распродажи.</p>
-      <a class="official-link" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a>
-    </div>
-
-    <div class="official-card">
-      <div class="official-icon">🕹️</div>
-      <h3>Epic Games</h3>
-      <p>Игры и бесплатные раздачи.</p>
-      <a class="official-link" href="https://store.epicgames.com/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a>
-    </div>
-
-    <div class="official-card">
-      <div class="official-icon">💬</div>
-      <h3>Discord</h3>
-      <p>Общение и игровые сообщества.</p>
-      <a class="official-link" href="https://discord.com/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a>
-    </div>
-
-    <div class="official-card">
-      <div class="official-icon">🔥</div>
-      <h3>Riot Games</h3>
-      <p>Официальные игры Riot Games.</p>
-      <a class="official-link" href="https://www.riotgames.com/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a>
-    </div>
-
-    <div class="official-card">
-      <div class="official-icon">📱</div>
-      <h3>BlueStacks</h3>
-      <p>Эмулятор Android для компьютера.</p>
-      <a class="official-link" href="https://www.bluestacks.com/" target="_blank" rel="noopener noreferrer">Открыть сайт →</a>
-    </div>
-
-  </div>
-</section>
-<div class="section-head"><h2>🏆 ТОП донатеров</h2><button class="btn" data-goto="leaderboardPage">Все →</button></div>
-<div class="info-grid" id="homeLeaders"></div>
-<div class="section-head"><h2>🎯 Турниры и скидки</h2></div>
-<div class="info-grid" id="homeEvents"></div>
-<div class="section-head"><h2>⭐ Отзывы покупателей</h2><button class="btn" data-goto="reviewsPage">Все отзывы →</button></div>
-<div class="info-grid" id="homeReviews"></div>
-</section>
-
-<section class="page" id="gamesPage">
-<h1>Все игры</h1>
-<p class="muted">Выбери игру, чтобы посмотреть доступные товары.</p>
-<div class="games" id="allGames"></div>
-</section>
-
-<section class="page" id="productsPage">
-<button class="btn" data-goto="gamesPage">← Все игры</button>
-<h1 id="gameTitle">Товары</h1>
-<p class="muted" id="gameDescription"></p>
-<div class="notice">Перед оплатой дождись подтверждения заказа от администратора. Не отправляй данные банковской карты или SMS-коды.</div>
-<div class="category-list" id="categoryButtons"></div>
-<div class="products" id="productsList"></div>
-</section>
-
-<section class="page" id="cartPage">
-<h1>🛒 Корзина</h1>
-<div id="cartList"></div>
-<div class="panel">
- <h2 id="cartTotal">Итого: 0.00 TJS</h2>
- <button class="primary" id="checkoutBtn">Оформить заказ</button>
-</div>
-</section>
+\<section class="page active" id="home">
+\<div class="hero">
+&#x20;\<div class="hero-text">
+&#x20; \<div class="hero-tag">БЫСТРО • УДОБНО • DONAT TJ\</div>
+&#x20; \<h1>ПОПОЛНЯЙ ИГРЫ\<br>ЛЕГКО И БЫСТРО\</h1>
+&#x20; \<p>Выбирай любимую игру, находи нужный товар и отправляй заявку. Игровые донаты в Таджикистане.\</p>
+&#x20; \<button class="primary" id="chooseGames">Выбрать игру →\</button>
+&#x20;\</div>
+&#x20;\<div class="hero-art">🎮\</div>
+\</div>
+\<div class="section-head">\<h2>🔥 Популярные игры\</h2>\<button class="btn" data-goto="gamesPage">Все игры →\</button>\</div>
+\<div class="games" id="homeGames">\</div>
+\<section class="section">
+&#x20; \<h2>🌐 Игры и программы\</h2>
+&#x20; \<p class="muted">Полезные официальные сайты\</p>
+&#x20; \<div class="official-grid">
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🎮\</div>
+&#x20;     \<h3>Steam\</h3>
+&#x20;     \<p>Игры и распродажи.\</p>
+&#x20;     \<a class="official-link" href="[https://store.steampowered.com/](https://store.steampowered.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🕹️\</div>
+&#x20;     \<h3>Epic Games\</h3>
+&#x20;     \<p>Игры и бесплатные раздачи.\</p>
+&#x20;     \<a class="official-link" href="[https://store.epicgames.com/](https://store.epicgames.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">💬\</div>
+&#x20;     \<h3>Discord\</h3>
+&#x20;     \<p>Общение и игровые сообщества.\</p>
+&#x20;     \<a class="official-link" href="[https://discord.com/](https://discord.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🔥\</div>
+&#x20;     \<h3>Riot Games\</h3>
+&#x20;     \<p>Официальные игры Riot Games.\</p>
+&#x20;     \<a class="official-link" href="[https://www.riotgames.com/](https://www.riotgames.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">📱\</div>
+&#x20;     \<h3>BlueStacks\</h3>
+&#x20;     \<p>Эмулятор Android для ПК.\</p>
+&#x20;     \<a class="official-link" href="[https://www.bluestacks.com/](https://www.bluestacks.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20; \</div>
+\</section>
+\<section class="section">
+&#x20; \<h2>🌐 Игры и программы\</h2>
+&#x20; \<p class="muted">Официальные сайты наших игровых партнёров\</p>
+&#x20; \<div class="official-grid">
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🎮\</div>
+&#x20;     \<h3>Steam\</h3>
+&#x20;     \<p>Игры и специальные предложения.\</p>
+&#x20;     \<a class="official-link" href="[https://store.steampowered.com/](https://store.steampowered.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🕹️\</div>
+&#x20;     \<h3>Epic Games\</h3>
+&#x20;     \<p>Игры и бесплатные раздачи.\</p>
+&#x20;     \<a class="official-link" href="[https://store.epicgames.com/](https://store.epicgames.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">💬\</div>
+&#x20;     \<h3>Discord\</h3>
+&#x20;     \<p>Общение и игровые сообщества.\</p>
+&#x20;     \<a class="official-link" href="[https://discord.com/](https://discord.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">🔥\</div>
+&#x20;     \<h3>Riot Games\</h3>
+&#x20;     \<p>Официальные игры Riot Games.\</p>
+&#x20;     \<a class="official-link" href="[https://www.riotgames.com/](https://www.riotgames.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20;   \<div class="official-card">
+&#x20;     \<div class="official-icon">📱\</div>
+&#x20;     \<h3>BlueStacks\</h3>
+&#x20;     \<p>Эмулятор Android для компьютера.\</p>
+&#x20;     \<a class="official-link" href="[https://www.bluestacks.com/](https://www.bluestacks.com/)" target="\_blank" rel="noopener noreferrer">Открыть сайт →\</a>
+&#x20;   \</div>
+&#x20; \</div>
+\</section>
+\<div class="section-head">\<h2>🏆 ТОП донатеров\</h2>\<button class="btn" data-goto="leaderboardPage">Все →\</button>\</div>
+\<div class="info-grid" id="homeLeaders">\</div>
+\<div class="section-head">\<h2>🎯 Турниры и скидки\</h2>\</div>
+\<div class="info-grid" id="homeEvents">\</div>
+\<div class="section-head">\<h2>⭐ Отзывы покупателей\</h2>\<button class="btn" data-goto="reviewsPage">Все отзывы →\</button>\</div>
+\<div class="info-grid" id="homeReviews">\</div>
+\</section>
+\<section class="page" id="gamesPage">
+\<h1>Все игры\</h1>
+\<p class="muted">Выбери игру, чтобы посмотреть доступные товары.\</p>
+\<div class="games" id="allGames">\</div>
+\</section>
+\<section class="page" id="productsPage">
+\<button class="btn" data-goto="gamesPage">← Все игры\</button>
+\<h1 id="gameTitle">Товары\</h1>
+\<p class="muted" id="gameDescription">\</p>
+\<div class="notice">Перед оплатой дождись подтверждения заказа от администратора. Не отправляй данные банковской карты или SMS-коды.\</div>
+\<div class="category-list" id="categoryButtons">\</div>
+\<div class="products" id="productsList">\</div>
+\</section>
+\<section class="page" id="cartPage">
+\<h1>🛒 Корзина\</h1>
+\<div id="cartList">\</div>
+\<div class="panel">
+&#x20;\<h2 id="cartTotal">Итого: 0.00 TJS\</h2>
+&#x20;\<button class="primary" id="checkoutBtn">Оформить заказ\</button>
+\</div>
+\</section>
 
 <section class="page" id="leaderboardPage">
 <h1>🏆 ТОП донатеров</h1>
