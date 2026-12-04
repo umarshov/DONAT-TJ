@@ -316,6 +316,21 @@ main{padding:15px}.hero{padding:23px}
 <h3>📋 Заказы и подтверждение</h3>
 <p class="muted">Отметь заказ как «Подтверждён» только после проверки оплаты. Он попадёт в ТОП.</p>
 <button class="btn" onclick="loadOrders()">Обновить заказы</button>
+<div class="order-stats">
+  <div class="order-stat">
+    <span>🔴 Новые заявки</span>
+    <b id="newOrdersCount">0</b>
+  </div>
+  <div class="order-stat">
+    <span>🟡 В обработке</span>
+    <b id="processingOrdersCount">0</b>
+  </div>
+  <div class="order-stat">
+    <span>🟢 Подтверждённые</span>
+    <b id="confirmedOrdersCount">0</b>
+  </div>
+</div>
+
 <div id="ordersList"></div>
 </div>
 
