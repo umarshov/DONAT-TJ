@@ -638,16 +638,56 @@ window.sendReview=async()=>{
 
 $("sendReviewBtn").onclick=window.sendReview;
 
-async function renderLeaderboard(){
- try{
-  const snap=await getDoc(doc(db,"leaderboard","public"));
-  leaderboardData=snap.exists()?snap.data():{};
-  showLeaderboard("day");
- }catch(e){
-  console.error(e);
-  $("leaderboardList").textContent="Рейтинг пока не опубликован.";
- }
+
+async function loadAll(){
+  const names = [
+    "games",
+    "categories",
+    "products",
+    "banners",
+    "tournaments",
+    "discounts"
+  ];
+
+  try {
+    const result = await Promise.all(
+      names.map(async name => {
+        try {
+          const data = await readAll(name);
+          console.log("УСПЕШНО загружено:", name, data.length);
+          return data;
+        } catch (error) {
+          console.error("ОШИБКА коллекции:", name, error);
+          throw new Error("Коллекция " + name + ": " + error.message);
+        }
+      })
+    );
+
+    games = activeItems(result[0]).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+    categories = activeItems(result[1]);
+    products = activeItems(result[2]);
+    banners = activeItems(result[3]);
+    tournaments = activeItems(result[4]);
+    discounts = activeItems(result[5]);
+
+    renderGames();
+    renderBanners();
+    renderTournaments();
+    await renderReviews();
+    await renderLeaderboard();
+
+    if(selectedGame){
+      const stillExists = games.find(g => g.id === selectedGame.id);
+      if(stillExists) openGame(stillExists.id,false);
+      else closeGame();
+    }
+
+  } catch(e) {
+    console.error("ТОЧНАЯ ОШИБКА ЗАГРУЗКИ:", e);
+    toast("Ошибка загрузки: " + e.message);
+  }
 }
+
 
 function showLeaderboard(period){
  document.querySelectorAll("#leaderboardTabs button").forEach(b=>{
