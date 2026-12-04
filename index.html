@@ -9,7 +9,24 @@
 <style>
 :root{--bg:#090909;--panel:#171717;--red:#ed2525;--muted:#aaa;--border:#303030}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+body{
+  margin:0;
+  background-color:#090909;
+  background-image:
+    linear-gradient(rgba(5,8,15,.83),rgba(5,8,15,.88)),
+    url("https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=2400&q=85");
+  background-size:cover,110% auto;
+  background-position:center center,center center;
+  background-attachment:fixed;
+  color:white;
+  font-family:Arial,sans-serif;
+  animation:backgroundMove 35s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove{
+  from{background-position:center center,center center}
+  to{background-position:center center,center 65%}
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 header{height:68px;background:#111;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
