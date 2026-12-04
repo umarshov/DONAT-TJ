@@ -620,12 +620,6 @@ document.getElementById("gameTitle").textContent=currentGame.name;
 document.getElementById("adminProductForm").style.display=isAdmin?"block":"none";
 document.getElementById("productsList").innerHTML="<p class='muted'>Загрузка товаров...</p>";
 showPage("productsPage");
-if(stopProductsListener)stopProductsListener();
-const q=query(collection(db,"products"),where("gameId","==",id));
-stopProductsListener=onSnapshot(q,s=>{
-products=s.docs.map(d=>({id:d.id,...d.data()}));renderProducts();
-},e=>{console.error(e);document.getElementById("productsList").innerHTML="<p class='muted'>Ошибка загрузки товаров. Проверь Firestore Rules.</p>";});
-};
 
 function renderProducts(){
 const box=document.getElementById("productsList");
