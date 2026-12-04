@@ -567,21 +567,80 @@ if(!isAdmin||!confirm("Удалить товар?"))return;
 try{await deleteDoc(doc(db,"products",id));alert("Товар удалён.");}catch(e){alert(e.message);}
 };
 
+
 document.getElementById("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
-if(!currentUser){alert("Сначала войди через Google.");showPage("account");return;}
-if(!cart.length){alert("Корзина пустая.");showPage("games");return;}
-const name=document.getElementById("customerName").value.trim(),playerId=document.getElementById("playerId").value.trim(),total=cart.reduce((s,x)=>s+x.price,0);
-const order={userId:currentUser.uid,customerName:name,playerId,items:cart.map(x=>({game:x.game,name:x.name,price:x.price})),total,status:"Новая заявка",createdAt:serverTimestamp()};
+
+if(!currentUser){
+  alert("Сначала войди через Google.");
+  showPage("account");
+  return;
+}
+
+if(!cart.length){
+  alert("Корзина пустая.");
+  showPage("games");
+  return;
+}
+
+const name=document.getElementById("customerName").value.trim();
+const playerId=document.getElementById("playerId").value.trim();
+const paymentMethod=document.getElementById("paymentMethod").value;
+const total=cart.reduce((s,x)=>s+x.price,0);
+
+if(!paymentMethod){
+  alert("Выбери способ оплаты.");
+  return;
+}
+
+const order={
+  userId:currentUser.uid,
+  customerName:name,
+  playerId,
+  paymentMethod,
+  items:cart.map(x=>({
+    game:x.game,
+    name:x.name,
+    price:x.price
+  })),
+  total,
+  status:"Новая заявка",
+  createdAt:serverTimestamp()
+};
+
 try{
-await addDoc(collection(db,"orders"),order);
-const lines=cart.map(x=>`${x.game} — ${x.name}: ${money(x.price)}`).join("\n");
-const message=`Заявка DONAT TJ\nИмя: ${name}\nID игрока: ${playerId||"не указан"}\n\n${lines}\n\nИтого: ${money(total)}`;
-cart=[];updateCount();renderCart();
-window.open(TELEGRAM+"?text="+encodeURIComponent(message),"_blank");
-alert("Заявка сохранена! Напиши поддержке для подтверждения.");showPage("home");
-}catch(err){alert("Ошибка отправки: "+err.message);}
+  await addDoc(collection(db,"orders"),order);
+
+  const lines=cart.map(x=>
+    `${x.game} — ${x.name}: ${money(x.price)}`
+  ).join("\n");
+
+  const message=`Заявка DONAT TJ
+Имя: ${name}
+ID игрока: ${playerId||"не указан"}
+Способ оплаты: ${paymentMethod}
+
+${lines}
+
+Итого: ${money(total)}`;
+
+  cart=[];
+  updateCount();
+  renderCart();
+
+  window.open(
+    TELEGRAM+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
+
+  alert("Заявка сохранена! Напиши поддержке для подтверждения.");
+  showPage("home");
+
+}catch(err){
+  alert("Ошибка отправки: "+err.message);
+}
 });
+
 
 /* Администратор: заказы и статусы */
 let stopOrdersListener = null;
