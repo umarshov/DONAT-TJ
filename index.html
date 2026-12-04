@@ -295,15 +295,39 @@ main{padding:15px}.hero{padding:23px}
 
 <section class="page" id="cart"><h2>🛒 Корзина</h2><div id="cartContent"></div></section>
 
+
 <section class="page" id="checkout">
-<h2>📦 Оформление заказа</h2>
-<div class="notice">Это заявка, а не онлайн-оплата. Подтверди цену и способ оплаты с поддержкой. Не отправляй пароли, CVV или SMS-коды.</div>
-<form class="form" id="checkoutForm">
-<input class="field" id="customerName" placeholder="Имя или игровой ник" maxlength="50" required>
-<input class="field" id="playerId" placeholder="ID игрока (если нужен)" maxlength="80">
-<button class="btn" type="submit">Отправить заявку в Telegram</button>
-</form>
+  <h2>📦 Оформление заказа</h2>
+
+  <div class="notice">
+    Выбери удобный способ оплаты. Сейчас это демонстрационный дизайн, реальные платежи пока не подключены.
+  </div>
+
+  <form class="form" id="checkoutForm">
+    <input class="field" id="customerName"
+      placeholder="Имя или игровой ник"
+      maxlength="50" required>
+
+    <input class="field" id="playerId"
+      placeholder="ID игрока (если нужен)"
+      maxlength="80">
+
+    <h3>💳 Способ оплаты</h3>
+
+    <select class="field" id="paymentMethod" required>
+      <option value="">Выбери способ оплаты</option>
+      <option value="Alif">Alif Bank</option>
+      <option value="Dushanbe City">Dushanbe City</option>
+      <option value="Корти миллӣ">Корти миллӣ</option>
+      <option value="Другой способ">Другой способ</option>
+    </select>
+
+    <button class="btn" type="submit">
+      Продолжить
+    </button>
+  </form>
 </section>
+
 
 <section class="page" id="account">
 <h2>👤 Аккаунт</h2>
