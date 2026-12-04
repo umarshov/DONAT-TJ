@@ -270,12 +270,6 @@ service cloud.firestore {
       allow read: if admin() || (signedIn() && resource.data.userId == request.auth.uid);
       allow update, delete: if admin();
     }
-    match /leaderboards/{id} {
-      allow read: if true;
-      allow create, update, delete: if admin();
-    }
-  }
-}'''
 </script>
 </body>
 </html>
