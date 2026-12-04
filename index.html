@@ -615,16 +615,48 @@ alert("Спасибо! Отзыв опубликован.");
 }catch(err){alert("Ошибка: "+err.message);}
 });
 function loadPublicReviews(){
-if(stopReviewsListener)stopReviewsListener();
-const q=query(collection(db,"reviews"),where("status","==","approved"));
-stopReviewsListener=onSnapshot(q,s=>{
-const box=document.getElementById("reviewsList");
-if(s.empty){box.innerHTML="<p class='muted'>Одобренных отзывов пока нет.</p>";return;}
-box.innerHTML=s.docs.map(d=>{
-const r=d.data(),rating=Math.max(1,Math.min(5,Number(r.rating)||5));
-return `<div class="review"><b>${safe(r.userName||"Покупатель")}</b><div class="review-stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><p>${safe(r.text)}</p></div>`;
-}).join("");
-},e=>{document.getElementById("reviewsList").textContent="Не удалось загрузить отзывы.";console.error(e);});
+  if(stopReviewsListener) stopReviewsListener();
+
+  const q=query(
+    collection(db,"reviews"),
+    where("status","==","approved")
+  );
+
+  stopReviewsListener=onSnapshot(q,s=>{
+    const boxes=[
+      document.getElementById("reviewsList"),
+      document.getElementById("reviewsListPage")
+    ].filter(Boolean);
+
+    if(s.empty){
+      boxes.forEach(box=>{
+        box.innerHTML="<p class='muted'>Одобренных отзывов пока нет.</p>";
+      });
+      return;
+    }
+
+    const html=s.docs.map(d=>{
+      const r=d.data();
+      const rating=Math.max(1,Math.min(5,Number(r.rating)||5));
+
+      return `<div class="review">
+        <b>${safe(r.userName||"Покупатель")}</b>
+        <div class="review-stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+        <p>${safe(r.text)}</p>
+      </div>`;
+    }).join("");
+
+    boxes.forEach(box=>box.innerHTML=html);
+
+  },e=>{
+    console.error(e);
+    [
+      document.getElementById("reviewsList"),
+      document.getElementById("reviewsListPage")
+    ].filter(Boolean).forEach(box=>{
+      box.textContent="Не удалось загрузить отзывы.";
+    });
+  });
 }
 window.loadAdminReviews=async function(){
 if(!isAdmin)return;
