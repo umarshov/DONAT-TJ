@@ -532,7 +532,7 @@ if(!currentUser){alert("Сначала войди через Google.");showPage(
 const rating=Number(document.getElementById("reviewRating").value),textValue=document.getElementById("reviewText").value.trim();
 if(!textValue)return;
 try{
-await addDoc(collection(db,"reviews"),{userId:currentUser.uid,userName:currentUser.displayName||"Покупатель",rating,text:textValue,status:"pending",createdAt:serverTimestamp()});
+await addDoc(collection(db,"reviews"),{userId:currentUser.uid,userName:currentUser.displayName||"Покупатель",rating,text:textValue,status:"approved",createdAt:serverTimestamp()});
 e.target.reset();alert("Спасибо! Отзыв отправлен на проверку.");
 }catch(err){alert("Ошибка: "+err.message);}
 });
