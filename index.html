@@ -626,12 +626,12 @@ function renderProducts(){
     list=list.filter(p=>p.categoryId===activeCategory);
   }
 
-  // Сортировка от дешёвого товара к дорогому
-  list.sort((a,b)=>{
-    const priceA=parseFloat(String(a.price).replace(/[^\d.,]/g,"").replace(",", ".")) || 0;
-    const priceB=parseFloat(String(b.price).replace(/[^\d.,]/g,"").replace(",", ".")) || 0;
-    return priceA-priceB;
-  });
+// Сортировка по порядку администратора
+list.sort((a,b)=>{
+  const orderA=Number(a.order)||999999;
+  const orderB=Number(b.order)||999999;
+  return orderA-orderB;
+});
 
   $("productsList").innerHTML=list.length?list.map(p=>`
     <article class="product-card">
