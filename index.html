@@ -324,14 +324,41 @@ main{padding:15px}.hero{padding:23px}
 <button class="btn2" onclick="showPage('games')">← Назад к играм</button>
 <h2 id="gameTitle">Товары</h2>
 <div class="notice">Перед оплатой уточни наличие и цену у поддержки.</div>
+<div id="categoryAdmin" class="admin-box" style="display:none">
+  <h3>📂 Управление категориями</h3>
+
+  <form class="form" id="categoryForm">
+    <input class="field" id="categoryName"
+      placeholder="Название категории, например Алмазы"
+      maxlength="60" required>
+    <button class="btn" type="submit">Добавить категорию</button>
+  </form>
+
+  <div id="adminCategoriesList"></div>
+</div>
+
+<h3>📂 Категории товаров</h3>
+<div id="categoryButtons" class="category-buttons"></div>
+
 <div id="adminProductForm" class="admin-box" style="display:none">
-<h3>➕ Добавить товар</h3>
-<form class="form" id="productForm">
-<input class="field" id="productName" placeholder="Название товара" required maxlength="80">
-<input class="field" id="productPrice" type="number" min="0" step="0.01" placeholder="Цена в сомони (TJS)" required>
-<input class="field" id="productImage" type="url" placeholder="Ссылка на картинку товара">
-<button class="btn" type="submit">Добавить товар</button>
-</form>
+  <h3>➕ Добавить товар</h3>
+
+  <form class="form" id="productForm">
+    <input class="field" id="productName"
+      placeholder="Название товара" required maxlength="80">
+
+    <select class="field" id="productCategory" required>
+      <option value="">Выбери категорию</option>
+    </select>
+
+    <input class="field" id="productPrice" type="number"
+      min="0" step="0.01" placeholder="Цена в сомони (TJS)" required>
+
+    <input class="field" id="productImage" type="url"
+      placeholder="Ссылка на картинку товара">
+
+    <button class="btn" type="submit">Добавить товар</button>
+  </form>
 </div>
 <div class="products" id="productsList"></div>
 </section>
