@@ -761,6 +761,7 @@ function renderAdminCategories(){
  });
 }
 
+
 function renderAdminProducts(){
  if(!isAdmin)return;
 
@@ -798,6 +799,25 @@ function renderAdminProducts(){
    const input=$("adminProducts").querySelector(
     `.product-order[data-id="${id}"]`
    );
+   const order=Number(input?.value);
+
+   if(!Number.isInteger(order)||order<1){
+    return toast("Укажи правильный номер");
+   }
+
+   try{
+    await updateDoc(doc(db,"products",id),{order});
+    toast("Порядок товара сохранён!");
+   }catch(err){
+    toast("Ошибка: "+err.message);
+   }
+  };
+ });
+
+ $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
+  b.onclick=()=>deleteProduct(b.dataset.id);
+ });
+}
    const order=Number(input?.value);
 
    if(!Number.isInteger(order)||order<1){
