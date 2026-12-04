@@ -282,13 +282,92 @@ window.adminTab=(tab,btn)=>{
  if(tab==="reviews")loadAdminReviews();
  if(tab==="ranking")$("refreshRank").onclick=rebuildLeaderboard;
 };
-async function renderManageList(tab){
- const el=$("adminList");if(!el)return;
- const rows=await readAll(tab);
- el.innerHTML="<h3>Существующие записи</h3>"+rows.map(x=>`<div class="item-row"><div class="info"><b>${esc(x.name||x.title||x.id)}</b><div class="muted">${esc(x.category||x.gameId||x.price||"")}</div></div><button class="secondary" data-edit="${esc(x.id)}">Изменить</button><button data-del="${esc(x.id)}">Удалить</button></div>`).join("");
- el.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Удалить запись?")){await deleteDoc(doc(db,tab,b.dataset.del));toast("Удалено");await loadAll();adminTab(tab,document.querySelector("#adminTabs button.active"))}});
- el.querySelectorAll("[data-edit]").forEach(b=>b.onclick=async()=>{const id=b.dataset.edit;const item=rows.find(x=>x.id===id);const raw=prompt("Измени данные в JSON. Поле id не меняй:",JSON.stringify(item,null,2));if(!raw)return;try{const obj=JSON.parse(raw);delete obj.id;await updateDoc(doc(db,tab,id),obj);toast("Изменения сохранены");await loadAll();adminTab(tab,document.querySelector("#adminTabs button.active"))}catch(e){toast("Неверный JSON или ошибка: "+e.message)}});
+
+async function renderManageList(tab) {
+  let el = $("adminList");
+
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "adminList";
+    $("adminContent").appendChild(el);
+  }
+
+  try {
+    const rows = await readAll(tab);
+
+    el.innerHTML = `
+      <h3>Существующие записи</h3>
+      ${rows.map(x => `
+        <div class="item-row">
+          <div class="info">
+            <b>${esc(x.name || x.title || x.id)}</b>
+            <div class="muted">
+              ${esc(x.category || x.gameId || x.price || "")}
+            </div>
+          </div>
+          <button class="secondary" data-edit="${esc(x.id)}">
+            Изменить
+          </button>
+          <button data-del="${esc(x.id)}">
+            Удалить
+          </button>
+        </div>
+      `).join("") || "<p>Записей пока нет.</p>"}
+    `;
+
+    el.querySelectorAll("[data-del]").forEach(button => {
+      button.onclick = async () => {
+        if (!confirm("Точно удалить эту запись?")) return;
+
+        try {
+          await deleteDoc(doc(db, tab, button.dataset.del));
+          toast("Запись удалена");
+          await loadAll();
+
+          const activeTab = document.querySelector("#adminTabs button.active");
+          adminTab(tab, activeTab);
+        } catch (error) {
+          toast("Ошибка удаления: " + error.message);
+        }
+      };
+    });
+
+    el.querySelectorAll("[data-edit]").forEach(button => {
+      button.onclick = async () => {
+        const id = button.dataset.edit;
+        const item = rows.find(x => x.id === id);
+
+        const raw = prompt(
+          "Измени данные записи в JSON:",
+          JSON.stringify(item, null, 2)
+        );
+
+        if (!raw) return;
+
+        try {
+          const updated = JSON.parse(raw);
+          delete updated.id;
+
+          await updateDoc(doc(db, tab, id), updated);
+
+          toast("Изменения сохранены");
+          await loadAll();
+
+          const activeTab = document.querySelector("#adminTabs button.active");
+          adminTab(tab, activeTab);
+        } catch (error) {
+          toast("Ошибка: " + error.message);
+        }
+      };
+    });
+
+  } catch (error) {
+    console.error(error);
+    el.innerHTML = "<p>Не удалось загрузить записи.</p>";
+    toast("Ошибка загрузки: " + error.message);
+  }
 }
+
 async function loadAdminOrders(){
  const el=$("adminList");const orders=await readAll("orders");orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
  el.innerHTML=orders.map(o=>`<div class="item-row"><div class="info"><b>${esc(o.productName||"Заказ")} — ${Number(o.price||0)} TJS</b><div class="muted">${esc(o.userName)} · ${esc(o.gameName)} · ID: ${esc(o.gameId)} · ${esc(o.payment)}</div><span class="status">${esc(o.status)}</span></div><select data-status="${esc(o.id)}"><option ${o.status==="pending"?"selected":""} value="pending">Ожидает</option><option ${o.status==="paid"?"selected":""} value="paid">Оплачен</option><option ${o.status==="completed"?"selected":""} value="completed">Выполнен</option><option ${o.status==="cancelled"?"selected":""} value="cancelled">Отменён</option></select></div>`).join("")||"Заказов пока нет.";
