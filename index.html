@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -268,16 +267,7 @@ footer{padding:25px;text-align:center;color:#758096;border-top:1px solid var(--b
   <select class="field" id="productCategory" required></select>
   <input class="field" id="productName" placeholder="Название товара" required maxlength="80">
   <input class="field" id="productPrice" type="number" min="0" step="0.01" placeholder="Цена в TJS" required>
-  <input
-  class="field"
-  id="productOrder"
-  type="number"
-  min="1"
-  step="1"
-  value="1"
-  placeholder="Порядок товара (1, 2, 3...)"
-  required
->
+  <input class="field" id="productOrder" type="number" min="1" step="1" value="1" placeholder="Порядок товара (1, 2, 3...)" required>
   <input class="field" id="productImage" type="url" placeholder="Ссылка на картинку товара">
   <input class="field" id="productBadge" placeholder="Метка: Популярный, + бонус">
   <button class="primary">Добавить товар</button>
@@ -364,77 +354,17 @@ const $=id=>document.getElementById(id);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>Number(n||0).toFixed(2)+" TJS";
 
-const defaultGames = [
-  {
-    id:"pubg",
-    name:"PUBG MOBILE",
-    description:"UC PUBG Mobile",
-    emoji:"🎮",
-    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8dXLe1wQoA_-eFtBEAS5FYl4PSGJvqRrA9MgpvzT6IKQNA4EV3_8qYBc&s=10"
-  },
-  {
-    id:"freefire",
-    name:"FREE FIRE",
-    description:"Алмазы Free Fire",
-    emoji:"🔥",
-    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9corNsUJc37UCnD4H2Sk84uKji_1Uq8EVoglyKjQab8ZuV1BoMwQoas1n&s=10"
-  },
-  {
-    id:"standoff2",
-    name:"STANDOFF 2",
-    description:"Золото Standoff 2",
-    emoji:"🎯",
-    image:"https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp"
-  },
-  {
-    id:"brawlstars",
-    name:"BRAWL STARS",
-    description:"Гемы Brawl Stars",
-    emoji:"⭐",
-    image:"https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp"
-  },
-  {
-    id:"clashofclans",
-    name:"CLASH OF CLANS",
-    description:"Самоцветы Clash of Clans",
-    emoji:"⚔️",
-    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp"
-  },
-  {
-    id:"clashroyale",
-    name:"CLASH ROYALE",
-    description:"Самоцветы Clash Royale",
-    emoji:"👑",
-    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp"
-  },
-  {
-    id:"mobilelegends",
-    name:"MOBILE LEGENDS",
-    description:"Алмазы Mobile Legends",
-    emoji:"🛡️",
-    image:"https://cdn-v2.kupikod.com/gold-legacy/mobile-legends/logo.webp"
-  },
-  {
-    id:"genshin",
-    name:"GENSHIN IMPACT",
-    description:"Кристаллы Genshin Impact",
-    emoji:"✨",
-    image:"https://cdn-v2.kupikod.com/gold/main/game-list/genshin.png"
-  },
-  {
-    id:"steam",
-    name:"STEAM",
-    description:"Пополнение баланса Steam",
-    emoji:"🎮",
-    image:"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop"
-  },
-  {
-    id:"telegram",
-    name:"TELEGRAM",
-    description:"Звёзды и Premium Telegram",
-    emoji:"✈️",
-    image:"https://img.magnific.com/free-psd/social-media-logo-design_23-2151296976.jpg?semt=ais_hybrid&w=740&q=80"
-  }
+const defaultGames=[
+{id:"pubg",name:"PUBG MOBILE",description:"UC PUBG Mobile",emoji:"🎮",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8dXLe1wQoA_-eFtBEAS5FYl4PSGJvqRrA9MgpvzT6IKQNA4EV3_8qYBc&s=10"},
+{id:"freefire",name:"FREE FIRE",description:"Алмазы Free Fire",emoji:"🔥",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9corNsUJc37UCnD4H2Sk84uKji_1Uq8EVoglyKjQab8ZuV1BoMwQoas1n&s=10"},
+{id:"standoff2",name:"STANDOFF 2",description:"Золото Standoff 2",emoji:"🎯",image:"https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp"},
+{id:"brawlstars",name:"BRAWL STARS",description:"Гемы Brawl Stars",emoji:"⭐",image:"https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp"},
+{id:"clashofclans",name:"CLASH OF CLANS",description:"Самоцветы Clash of Clans",emoji:"⚔️",image:"https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp"},
+{id:"clashroyale",name:"CLASH ROYALE",description:"Самоцветы Clash Royale",emoji:"👑",image:"https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp"},
+{id:"mobilelegends",name:"MOBILE LEGENDS",description:"Алмазы Mobile Legends",emoji:"🛡️",image:"https://cdn-v2.kupikod.com/gold-legacy/mobile-legends/logo.webp"},
+{id:"genshin",name:"GENSHIN IMPACT",description:"Кристаллы Genshin Impact",emoji:"✨",image:"https://cdn-v2.kupikod.com/gold/main/game-list/genshin.png"},
+{id:"steam",name:"STEAM",description:"Пополнение баланса Steam",emoji:"🎮",image:"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop"},
+{id:"telegram",name:"TELEGRAM",description:"Звёзды и Premium Telegram",emoji:"✈️",image:"https://img.magnific.com/free-psd/social-media-logo-design_23-2151296976.jpg?semt=ais_hybrid&w=740&q=80"}
 ];
 
 const defaultCategories={
@@ -482,7 +412,6 @@ function listenPublic(name,callback){
  listenRef(collection(db,name),name,callback);
 }
 
-/* Исправленная загрузка данных с учётом правил Firestore */
 function startListeners(){
  stopListeners();
 
@@ -517,8 +446,6 @@ function startListeners(){
   renderAdminLeaders();
  });
 
- /* Администратор получает все заказы.
-    Обычный пользователь получает только свои заказы. */
  const orderRef=collection(db,"orders");
  if(isAdmin){
   listenRef(orderRef,"orders",data=>{
@@ -539,8 +466,6 @@ function startListeners(){
   renderMyOrders();
  }
 
- /* Обычные посетители читают только опубликованные отзывы.
-    Администратор получает все отзывы для модерации. */
  const reviewRef=collection(db,"reviews");
  if(isAdmin){
   listenRef(reviewRef,"reviews",data=>{
@@ -618,34 +543,32 @@ function renderCategories(){
 }
 
 function renderProducts(){
-  if(!currentGame)return;
+ if(!currentGame)return;
+ let list=products.filter(p=>p.gameId===currentGame.id);
 
-  let list=products.filter(p=>p.gameId===currentGame.id);
+ if(activeCategory!=="all"){
+  list=list.filter(p=>p.categoryId===activeCategory);
+ }
 
-  if(activeCategory!=="all"){
-    list=list.filter(p=>p.categoryId===activeCategory);
-  }
-
-// Сортировка по порядку администратора
-list.sort((a,b)=>{
+ list.sort((a,b)=>{
   const orderA=Number(a.order)||999999;
   const orderB=Number(b.order)||999999;
   return orderA-orderB;
-});
+ });
 
-  $("productsList").innerHTML=list.length?list.map(p=>`
-    <article class="product-card">
-      <img class="product-image" src="${safe(p.image||"https://placehold.co/300x180/191d28/ffffff?text=DONAT+TJ")}" alt="${safe(p.name)}" loading="lazy">
-      ${p.badge?`<span class="badge">${safe(p.badge)}</span>`:""}
-      <h3>${safe(p.name)}</h3>
-      <div class="price">${money(p.price)}</div>
-      <button class="primary add-cart" data-id="${safe(p.id)}" style="width:100%">В корзину</button>
-    </article>
-  `).join(""):"<div class='empty'>В этой категории пока нет товаров.</div>";
+ $("productsList").innerHTML=list.length?list.map(p=>`
+  <article class="product-card">
+   <img class="product-image" src="${safe(p.image||"https://placehold.co/300x180/191d28/ffffff?text=DONAT+TJ")}" alt="${safe(p.name)}" loading="lazy">
+   ${p.badge?`<span class="badge">${safe(p.badge)}</span>`:""}
+   <h3>${safe(p.name)}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button class="primary add-cart" data-id="${safe(p.id)}" style="width:100%">В корзину</button>
+  </article>
+ `).join(""):"<div class='empty'>В этой категории пока нет товаров.</div>";
 
-  $("productsList").querySelectorAll(".add-cart").forEach(b=>{
-    b.onclick=()=>addToCart(b.dataset.id);
-  });
+ $("productsList").querySelectorAll(".add-cart").forEach(b=>{
+  b.onclick=()=>addToCart(b.dataset.id);
+ });
 }
 
 function addToCart(id){
@@ -731,6 +654,55 @@ function renderAdmin(){
  renderAdminLeaders();
 }
 
+/* ИСПРАВЛЕНО: отображение добавленных администратором игр */
+function renderAdminGames(){
+ if(!isAdmin)return;
+
+ const customGames=games.filter(
+  g=>!defaultGames.some(d=>d.id===g.id)
+ );
+
+ $("adminGames").innerHTML=customGames.map(g=>`
+  <div class="admin-row">
+   <span><b>${safe(g.name)}</b></span>
+   <button class="btn del-game" data-id="${safe(g.id)}">
+    Удалить
+   </button>
+  </div>
+ `).join("")||"<p class='muted'>Дополнительных игр пока нет.</p>";
+
+ $("adminGames").querySelectorAll(".del-game").forEach(b=>{
+  b.onclick=()=>deleteGame(b.dataset.id);
+ });
+}
+
+/* ИСПРАВЛЕНО: отображение и удаление категорий */
+function renderAdminCategories(){
+ if(!isAdmin)return;
+
+ const selectedGameId=$("categoryGame").value;
+ const list=categories.filter(c=>!selectedGameId||c.gameId===selectedGameId);
+
+ $("adminCategories").innerHTML=list.map(c=>{
+  const game=games.find(g=>g.id===c.gameId);
+  return `
+   <div class="admin-row">
+    <span>
+     <b>${safe(c.name)}</b>
+     <div class="small">${safe(game?.name||"Игра не найдена")}</div>
+    </span>
+    <button class="btn del-category" data-id="${safe(c.id)}">
+     Удалить
+    </button>
+   </div>
+  `;
+ }).join("")||"<p class='muted'>Категорий пока нет.</p>";
+
+ $("adminCategories").querySelectorAll(".del-category").forEach(b=>{
+  b.onclick=()=>deleteCategory(b.dataset.id);
+ });
+}
+
 function renderAdminProducts(){
  if(!isAdmin)return;
 
@@ -740,43 +712,23 @@ function renderAdminProducts(){
     <b>${safe(p.name)}</b>
     <div class="small">${money(p.price)}</div>
     <label class="small">Порядок товара:</label>
-    <input
-     class="field product-order"
-     type="number"
-     min="1"
-     step="1"
-     value="${Number(p.order)||999}"
-     data-id="${safe(p.id)}"
-     style="width:100px"
-    >
-    <button class="btn-blue save-product-order" data-id="${safe(p.id)}">
-     Сохранить порядок
-    </button>
+    <input class="field product-order" type="number" min="1" step="1" value="${Number(p.order)||999}" data-id="${safe(p.id)}" style="width:100px">
+    <button class="btn-blue save-product-order" data-id="${safe(p.id)}">Сохранить порядок</button>
    </div>
-   <button class="btn del-product" data-id="${safe(p.id)}">
-    Удалить
-   </button>
+   <button class="btn del-product" data-id="${safe(p.id)}">Удалить</button>
   </div>
  `).join("");
 
  $("adminProducts").querySelectorAll(".save-product-order").forEach(b=>{
   b.onclick=async()=>{
    const id=b.dataset.id;
-   const input=$("adminProducts").querySelector(
-    `.product-order[data-id="${id}"]`
-   );
+   const input=$("adminProducts").querySelector(`.product-order[data-id="${id}"]`);
    const order=Number(input?.value);
-
-   if(!Number.isInteger(order)||order<1){
-    return toast("Укажи правильный номер");
-   }
-
+   if(!Number.isInteger(order)||order<1)return toast("Укажи правильный номер");
    try{
     await updateDoc(doc(db,"products",id),{order});
     toast("Порядок товара сохранён!");
-   }catch(err){
-    toast("Ошибка: "+err.message);
-   }
+   }catch(err){toast("Ошибка: "+err.message)}
   };
  });
 
@@ -802,7 +754,6 @@ function renderAdminOrders(){
  });
 }
 
- 
 function renderAdminReviews(){
  $("adminReviews").innerHTML=isAdmin?reviews.map(r=>`
   <div class="admin-row">
@@ -962,7 +913,6 @@ async function changeOrderStatus(id){
  }catch(e){toast("Ошибка: "+e.message)}
 }
 
-/* Кнопки и переходы */
 $("loginNav").onclick=()=>currentUser?goPage("accountPage"):login();
 $("topLogin").onclick=()=>currentUser?goPage("accountPage"):login();
 $("logoutBtn").onclick=()=>signOut(auth);
@@ -988,7 +938,6 @@ document.querySelectorAll("[data-goto]").forEach(b=>{
 $("categoryGame").onchange=renderAdminCategories;
 $("productGame").onchange=fillProductCategories;
 
-/* Создание заказа */
 $("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -1023,7 +972,6 @@ $("orderForm").addEventListener("submit",async e=>{
  }
 });
 
-/* Добавление игры */
 $("gameForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!isAdmin)return;
@@ -1042,7 +990,6 @@ $("gameForm").addEventListener("submit",async e=>{
  }catch(err){toast(err.message)}
 });
 
-/* Добавление категории */
 $("categoryForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!isAdmin)return;
@@ -1059,7 +1006,6 @@ $("categoryForm").addEventListener("submit",async e=>{
  }catch(err){toast(err.message)}
 });
 
-/* Добавление товара */
 $("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!isAdmin)return;
@@ -1067,11 +1013,8 @@ $("productForm").addEventListener("submit",async e=>{
  const price=Number($("productPrice").value);
  const order=Number($("productOrder").value);
 
- if(!Number.isFinite(price)||price<0)
-  return toast("Проверь цену");
-
- if(!Number.isInteger(order)||order<1)
-  return toast("Укажи правильный порядок");
+ if(!Number.isFinite(price)||price<0)return toast("Проверь цену");
+ if(!Number.isInteger(order)||order<1)return toast("Укажи правильный порядок");
 
  try{
   const id="prod_"+crypto.randomUUID();
@@ -1091,12 +1034,9 @@ $("productForm").addEventListener("submit",async e=>{
   $("productOrder").value=1;
   fillProductCategories();
   toast("Товар добавлен");
- }catch(err){
-  toast(err.message);
- }
+ }catch(err){toast(err.message)}
 });
 
-/* Отправка отзыва */
 $("reviewForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -1119,7 +1059,6 @@ $("reviewForm").addEventListener("submit",async e=>{
  }catch(err){toast(err.message)}
 });
 
-/* Добавление записи в рейтинг */
 $("leaderForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!isAdmin)return;
@@ -1135,7 +1074,6 @@ $("leaderForm").addEventListener("submit",async e=>{
  }catch(err){toast(err.message)}
 });
 
-/* Вход, выход и обновление слушателей Firebase */
 onAuthStateChanged(auth,user=>{
  currentUser=user;
  isAdmin=!!user
@@ -1150,7 +1088,6 @@ onAuthStateChanged(auth,user=>{
  $("adminNav").classList.toggle("hidden",!isAdmin);
  $("adminNav").onclick=()=>goPage("adminPage");
 
- /* Перезапускаем подписки после изменения пользователя */
  startListeners();
 
  if(isAdmin){
@@ -1162,11 +1099,9 @@ onAuthStateChanged(auth,user=>{
  renderMyOrders();
 });
 
-/* Начальная отрисовка */
 renderGames();
 updateCartCount();
 
-/* Снег на фоне */
 (()=>{
  const canvas=document.getElementById("snowCanvas");
  const ctx=canvas.getContext("2d");
