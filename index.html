@@ -139,6 +139,28 @@ main{padding:15px}.hero{padding:23px}
     max-height:none;
   }
 }
+.order-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:15px 0;
+}
+.order-stat{
+  background:#151515;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.order-stat b{
+  font-size:28px;
+  color:#ff4545;
+}
+@media(max-width:600px){
+  .order-stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
