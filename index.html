@@ -820,11 +820,6 @@ function renderAdminProducts(){
  });
 }
 
- $("adminProducts").querySelectorAll(".del-product").forEach(b=>{
-  b.onclick=()=>deleteProduct(b.dataset.id);
- });
-}
-
 function renderAdminOrders(){
  $("adminOrders").innerHTML=isAdmin?(orders.map(o=>`
   <div class="admin-row">
