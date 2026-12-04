@@ -179,18 +179,77 @@ const db=getFirestore(app);
 const storage=getStorage(app);
 const provider=new GoogleAuthProvider();
 
-const defaultGames=[
- {id:"pubg",name:"PUBG MOBILE",description:"UC и игровые наборы"},
- {id:"freefire",name:"FREE FIRE",description:"Алмазы и пропуски"},
- {id:"standoff2",name:"STANDOFF 2",description:"Золото и игровые наборы"},
- {id:"mobilelegends",name:"MOBILE LEGENDS",description:"Алмазы и пропуски"},
- {id:"steam",name:"STEAM WALLET",description:"Пополнение Steam"},
- {id:"telegramstars",name:"TELEGRAM STARS",description:"Звёзды Telegram"},
- {id:"genshin",name:"GENSHIN IMPACT",description:"Кристаллы и Blessing"},
- {id:"roblox",name:"ROBLOX",description:"Robux"},
- {id:"clashofclans",name:"CLASH OF CLANS",description:"Ресурсы и пропуски"},
- {id:"clashroyale",name:"CLASH ROYALE",description:"Гемы и предложения"},
- {id:"brawlstars",name:"BRAWL STARS",description:"Гемы и наборы"}
+const defaultGames = [
+  {
+    id:"pubg",
+    name:"PUBG MOBILE",
+    description:"UC PUBG Mobile",
+    emoji:"🎮",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"freefire",
+    name:"FREE FIRE",
+    description:"Алмазы Free Fire",
+    emoji:"🔥",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"standoff2",
+    name:"STANDOFF 2",
+    description:"Золото Standoff 2",
+    emoji:"🎯",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"brawlstars",
+    name:"BRAWL STARS",
+    description:"Гемы Brawl Stars",
+    emoji:"⭐",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"clashofclans",
+    name:"CLASH OF CLANS",
+    description:"Самоцветы Clash of Clans",
+    emoji:"⚔️",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"clashroyale",
+    name:"CLASH ROYALE",
+    description:"Самоцветы Clash Royale",
+    emoji:"👑",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"mobilelegends",
+    name:"MOBILE LEGENDS",
+    description:"Алмазы Mobile Legends",
+    emoji:"🛡️",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"genshin",
+    name:"GENSHIN IMPACT",
+    description:"Кристаллы Genshin Impact",
+    emoji:"✨",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"steam",
+    name:"STEAM",
+    description:"Пополнение баланса Steam",
+    emoji:"🎮",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  },
+  {
+    id:"telegram",
+    name:"TELEGRAM",
+    description:"Звёзды и Premium Telegram",
+    emoji:"✈️",
+    image:"ССЫЛКА_НА_ОБЛОЖКУ"
+  }
 ];
 
 let user=null,isAdmin=false,games=[],products=[],banners=[],tournaments=[],discounts=[],reviews=[],orders=[],cart=[],selectedGame=null;
