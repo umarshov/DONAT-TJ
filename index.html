@@ -772,14 +772,15 @@ function renderAdminProducts(){
 
     <label class="small">Порядок товара:</label>
     <input
-     class="field product-order"
-     type="number"
-     min="1"
-     step="1"
-     value="${Number(p.order)||999}"
-     data-id="${safe(p.id)}"
-     style="width:100px"
-    >
+  class="field"
+  id="productOrder"
+  type="number"
+  min="1"
+  step="1"
+  value="1"
+  placeholder="Порядок товара (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15...)"
+  required
+>
 
     <button
      class="btn-blue save-product-order"
