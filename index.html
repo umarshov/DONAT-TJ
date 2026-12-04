@@ -354,17 +354,77 @@ const $=id=>document.getElementById(id);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>Number(n||0).toFixed(2)+" TJS";
 
-const defaultGames=[
-{id:"pubg",name:"PUBG MOBILE",emoji:"🎯",image:"https://placehold.co/600x350/202638/ffffff?text=PUBG+MOBILE",description:"UC, PRIME и игровые предметы"},
-{id:"freefire",name:"FREE FIRE",emoji:"🔥",image:"https://placehold.co/600x350/35202a/ffffff?text=FREE+FIRE",description:"Алмазы, ваучеры и пропуски"},
-{id:"standoff2",name:"STANDOFF 2",emoji:"🎯",image:"https://placehold.co/600x350/242735/ffffff?text=STANDOFF+2",description:"Золото, промокоды и предметы"},
-{id:"brawlstars",name:"BRAWL STARS",emoji:"⭐",image:"https://placehold.co/600x350/30251e/ffffff?text=BRAWL+STARS",description:"Гемы, бравлеры и скины"},
-{id:"clashofclans",name:"CLASH OF CLANS",emoji:"⚔️",image:"https://placehold.co/600x350/28291f/ffffff?text=CLASH+OF+CLANS",description:"Самоцветы, золото и ресурсы"},
-{id:"clashroyale",name:"CLASH ROYALE",emoji:"👑",image:"https://placehold.co/600x350/202b43/ffffff?text=CLASH+ROYALE",description:"Самоцветы, золото и пропуски"},
-{id:"mobilelegends",name:"MOBILE LEGENDS",emoji:"🛡️",image:"https://placehold.co/600x350/202b43/ffffff?text=MOBILE+LEGENDS",description:"Алмазы, пропуски и предметы"},
-{id:"genshin",name:"GENSHIN IMPACT",emoji:"✨",image:"https://placehold.co/600x350/252b35/ffffff?text=GENSHIN+IMPACT",description:"Кристаллы и благословения"},
-{id:"steam",name:"STEAM",emoji:"🎮",image:"https://placehold.co/600x350/202b35/ffffff?text=STEAM",description:"Баланс и подарочные карты"},
-{id:"telegram",name:"TELEGRAM",emoji:"✈️",image:"https://placehold.co/600x350/202d39/ffffff?text=TELEGRAM",description:"Звёзды, Premium и подарки"}
+const defaultGames = [
+  {
+    id:"pubg",
+    name:"PUBG MOBILE",
+    description:"UC PUBG Mobile",
+    emoji:"🎮",
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8dXLe1wQoA_-eFtBEAS5FYl4PSGJvqRrA9MgpvzT6IKQNA4EV3_8qYBc&s=10"
+  },
+  {
+    id:"freefire",
+    name:"FREE FIRE",
+    description:"Алмазы Free Fire",
+    emoji:"🔥",
+    image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9corNsUJc37UCnD4H2Sk84uKji_1Uq8EVoglyKjQab8ZuV1BoMwQoas1n&s=10"
+  },
+  {
+    id:"standoff2",
+    name:"STANDOFF 2",
+    description:"Золото Standoff 2",
+    emoji:"🎯",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/standoff-2/logo.webp"
+  },
+  {
+    id:"brawlstars",
+    name:"BRAWL STARS",
+    description:"Гемы Brawl Stars",
+    emoji:"⭐",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/brawl-stars/logo.webp"
+  },
+  {
+    id:"clashofclans",
+    name:"CLASH OF CLANS",
+    description:"Самоцветы Clash of Clans",
+    emoji:"⚔️",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-of-clans/logo.webp"
+  },
+  {
+    id:"clashroyale",
+    name:"CLASH ROYALE",
+    description:"Самоцветы Clash Royale",
+    emoji:"👑",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/clash-royale/logo.webp"
+  },
+  {
+    id:"mobilelegends",
+    name:"MOBILE LEGENDS",
+    description:"Алмазы Mobile Legends",
+    emoji:"🛡️",
+    image:"https://cdn-v2.kupikod.com/gold-legacy/mobile-legends/logo.webp"
+  },
+  {
+    id:"genshin",
+    name:"GENSHIN IMPACT",
+    description:"Кристаллы Genshin Impact",
+    emoji:"✨",
+    image:"https://cdn-v2.kupikod.com/gold/main/game-list/genshin.png"
+  },
+  {
+    id:"steam",
+    name:"STEAM",
+    description:"Пополнение баланса Steam",
+    emoji:"🎮",
+    image:"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2024/09/steamos-logo.jpg?w=1600&h=1600&fit=crop"
+  },
+  {
+    id:"telegram",
+    name:"TELEGRAM",
+    description:"Звёзды и Premium Telegram",
+    emoji:"✈️",
+    image:"https://img.magnific.com/free-psd/social-media-logo-design_23-2151296976.jpg?semt=ais_hybrid&w=740&q=80"
+  }
 ];
 
 const defaultCategories={
