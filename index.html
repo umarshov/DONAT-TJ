@@ -216,7 +216,13 @@ async function loadAll(){
  if(selectedGame)renderProducts();
 }
 function renderHome(){
- const list=games.length?games:defaultGames;
+ const list = [
+  ...defaultGames.map(g => ({
+    ...g,
+    ...(games.find(saved => saved.id === g.id) || {})
+  })),
+  ...games.filter(g => !defaultGames.some(d => d.id === g.id))
+];
  $("gamesGrid").innerHTML=list.map(g=>`<div class="game-card" onclick="openGame('${safe(g.id)}')"><div class="cover">${g.image?`<img src="${safe(g.image)}" alt="${safe(g.name)}">`:""}<strong>${safe(g.name)}</strong></div><div class="game-name">${safe(g.name)}</div></div>`).join("");
  $("banners").innerHTML=banners.filter(x=>x.active!==false).map(b=>`<div class="banner"><b>${safe(b.title)}</b><p>${safe(b.text||"")}</p>${b.image?`<img src="${safe(b.image)}" style="max-width:100%;max-height:180px;object-fit:contain">`:""}</div>`).join("");
  $("tournaments").innerHTML=tournaments.map(t=>`<div class="panel"><b>${safe(t.title)}</b><p>${safe(t.text||"")}</p></div>`).join("")||'<p class="muted">Пока нет турниров.</p>';
