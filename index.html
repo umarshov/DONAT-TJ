@@ -3,359 +3,513 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>DONAT TJ — Игровой магазин</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONAT TJ — Игровые донаты</title>
 <style>
-:root{--bg:#080d1b;--panel:#111a2d;--line:#293b5c;--text:#f4f7ff;--muted:#9ba9c3;--blue:#438cff;--red:#ff405c}
+:root{--bg:#090b12;--panel:#111722;--panel2:#171f2d;--red:#ff304f;--blue:#287bff;--text:#f7f8fc;--muted:#9ba8bb;--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#14284a,transparent 42%),radial-gradient(ellipse at 90% 35%,#241b42,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,94%);margin:auto}
-.hidden{display:none!important}
-.top{position:sticky;top:0;z-index:10;background:#080d1bf2;border-bottom:1px solid var(--line)}
-.bar{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
-.nav,.userbar,.btnrow{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.nav button,.smallbtn{background:#17233b;color:#dce7ff;border:1px solid #2a3b5c;padding:7px 10px;border-radius:9px;font-size:11px}
-.nav .active{background:#24477a;border-color:var(--blue)}
-.primary{background:linear-gradient(120deg,var(--blue),#685bff);color:white;padding:9px 13px;border-radius:9px;font-weight:700;font-size:12px}
-.danger{background:#482333;color:#ffdce3;padding:8px 11px;border-radius:9px}
-.success{background:#174333;color:#b4f5d9;padding:7px 10px;border-radius:8px}
-.dangerOutline{background:#38202a;color:#ffc7d1;border:1px solid #633342;padding:7px 10px;border-radius:8px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(40,123,255,.16),transparent 35%),radial-gradient(ellipse at 20% 0%,rgba(255,48,79,.12),transparent 30%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:800;color:white;transition:.2s}
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.btn{background:linear-gradient(110deg,var(--red),#ff684b);color:#fff;box-shadow:0 8px 24px #ff304f30}
+.btn2{background:#202a3a;color:#eaf1ff;border:1px solid var(--line)}
+.layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;padding:25px 17px;background:rgba(12,17,27,.94);border-right:1px solid var(--line);z-index:10;backdrop-filter:blur(16px)}
+.logo{font-size:27px;font-weight:1000;letter-spacing:1.5px;margin:4px 10px 5px;background:linear-gradient(90deg,#ff405b,#398cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.logo-sub{font-size:10px;letter-spacing:2.5px;color:#8290a5;margin:0 11px 30px}
+.side-label{font-size:10px;color:#69788e;font-weight:900;letter-spacing:1.8px;margin:24px 12px 10px}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#aebbd0;border:1px solid transparent;margin:5px 0;padding:12px;border-radius:12px}
+.side-link:hover,.side-link.active{background:linear-gradient(100deg,#ff304f22,#287bff20);border-color:#ffffff12;color:white}
+.side-icon{width:25px;text-align:center;font-size:17px}
+.side-support{position:absolute;bottom:20px;left:17px;right:17px;padding:15px;background:linear-gradient(135deg,#17263b,#211a2c);border:1px solid var(--line);border-radius:15px;font-size:12px;color:#aab8cc}
+.side-support a{color:#fff;font-weight:800;text-decoration:none}
+.main-area{margin-left:245px;min-height:100vh}
+.topbar{height:76px;padding:0 clamp(18px,4vw,55px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1019c9;position:sticky;top:0;z-index:6;backdrop-filter:blur(15px)}
+.top-caption{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;gap:9px;align-items:center}
+.top-actions button{font-size:12px}
+main{max-width:1450px;margin:0 auto;padding:30px clamp(18px,4vw,55px) 60px}
+h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1.2px;margin:0 0 10px}
+h2{margin:30px 0 12px;font-size:23px}
 .muted{color:var(--muted)}
-.hero{padding:20px 0 12px}
-.heroBox{border:1px solid #34476a;border-radius:15px;padding:21px;background:linear-gradient(115deg,#172b4b,#1b1a3b 70%,#38213b);display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:140px}
-.eyebrow{color:#9bc5ff;font-size:10px;font-weight:800;letter-spacing:2px}
-.hero h1{font-size:clamp(23px,4vw,34px);line-height:1.12;margin:8px 0}
-.hero p{margin:0;color:#bdcbe2;font-size:12px}.heroBadge{font-size:38px}
-.ad{margin:12px 0;background:linear-gradient(100deg,#351d31,#172d50);border:1px solid #64445f;border-radius:11px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ad strong{color:#ffd38a}.ad small{color:#b9c7df}
-.section{padding:12px 0 17px}
-.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-.sectionHead h2{font-size:16px;margin:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
-.game{background:linear-gradient(145deg,#17243c,#10192b);border:1px solid #293a59;border-radius:11px;padding:10px 7px;text-align:center;min-height:88px;color:white}
-.game:hover{border-color:#5597ff;transform:translateY(-2px)}
-.game .emoji{font-size:24px;display:block;margin-bottom:3px}
-.game b{font-size:11px}.game small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
-.chip{padding:5px 9px;background:#17243c;color:#c9d6ed;border:1px solid #2b3c5d;border-radius:20px;font-size:10px}
-.chip.active{background:#24477a;border-color:#5796ff;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
-.product{background:#131e32;border:1px solid #2b3b5a;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.product img{width:100%;height:105px;object-fit:contain;border-radius:7px;background:#0b1323}
-.product h3{font-size:12px;margin:0;line-height:1.4}
-.price{font-size:16px;font-weight:900;color:#7eb5ff}
-.tag{font-size:9px;color:#ffd27a}.product .primary{margin-top:auto}
-input,select,textarea{width:100%;background:#0b1425;color:white;border:1px solid #314361;border-radius:8px;padding:9px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#5796ff}
-label{font-size:11px;color:#aebbd1;display:block;margin:8px 0 4px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.rowline{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-bottom:1px solid #263653}
-.rowline:last-child{border:0}
-.list{display:grid;gap:8px}
-.cardmini{background:#131e32;border:1px solid #2a3b59;border-radius:10px;padding:10px}
-.cardmini h3{margin:0 0 4px;font-size:13px}
-.cardmini img{width:100%;height:130px;object-fit:contain;border-radius:8px}
-.accountGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
-.accountGrid img{width:100%;height:130px;object-fit:cover;border-radius:8px}
-.notice{padding:10px;border-radius:9px;background:#1c2c47;color:#dce8ff;font-size:11px;margin:9px 0}
-.status{font-size:10px;padding:3px 7px;border-radius:20px;background:#263653;color:#dce7ff}
-.status.ok{background:#174333;color:#9bf0ca}
-.status.wait{background:#4a3b20;color:#ffdf9c}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
-.adminTabs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.adminTabs button{background:#1b2942;color:#d7e4fa;border:1px solid #304564;border-radius:8px;padding:7px 9px;font-size:10px}
-.adminTabs button.active{background:#24477a;border-color:#5796ff}
-.miniTitle{font-size:12px;font-weight:800;margin:13px 0 6px;color:#c8d8f2}
-.btnrow button{font-size:10px;padding:6px 8px}
-.modal{position:fixed;inset:0;background:#020611df;z-index:30;display:flex;align-items:center;justify-content:center;padding:12px}
-.modalBox{width:min(560px,100%);max-height:90vh;overflow:auto;background:#111b30;border:1px solid #3a4d70;border-radius:14px;padding:14px}
-.modalTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modalTop h2{font-size:16px;margin:0}
-.close{background:#263653;color:white;border-radius:8px;padding:6px 10px}
-.footer{margin-top:25px;border-top:1px solid #293a59;padding:20px 0 30px;color:#9eacc5;font-size:11px}
-.footerlinks{display:flex;gap:12px;flex-wrap:wrap}.footer a{color:#a9caff}
-.star{color:#ffd16d}
-.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:50;background:#e9f2ff;color:#101b30;padding:10px 15px;border-radius:9px;box-shadow:0 8px 30px #0008;font-weight:700;font-size:11px;max-width:90%;text-align:center}
-@media(max-width:760px){
-.bar{padding:8px 0;align-items:flex-start;flex-direction:column}
-.nav{order:3;width:100%;gap:4px}.nav button{padding:6px 8px;font-size:10px}
-.userbar{position:absolute;right:3%;top:9px}.logo{font-size:18px}
-.heroBox{min-height:115px;padding:15px}.heroBadge{font-size:29px}
-.games{grid-template-columns:repeat(3,minmax(0,1fr))}
-.game{padding:8px 3px;min-height:78px}.game b{font-size:9px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr))}
-.product{padding:8px}.product img{height:85px}.product h3{font-size:11px}
-.price{font-size:14px}.grid2{grid-template-columns:1fr}
+.page{display:none}
+.page.active{display:block}
+.hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,55px);border:1px solid #ffffff15;border-radius:25px;background:linear-gradient(110deg,#171c2b 0%,#182a43 55%,#251728 100%);min-height:255px;box-shadow:0 20px 60px #0005}
+.hero:before{content:"";position:absolute;width:330px;height:330px;right:-70px;top:-100px;border-radius:50%;background:radial-gradient(circle,#287bff55,transparent 68%)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:150px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,#ff304f55,transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff7185;background:#ff304f18;border:1px solid #ff304f45;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.hero h1{margin:20px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,#ff526d,#5c9dff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:#b7c3d5;line-height:1.7;max-width:520px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(75px,12vw,150px);filter:drop-shadow(0 12px 35px #287bff55);opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 28px}
+.stat{padding:17px 20px;border-radius:15px;background:linear-gradient(130deg,#121b29,#11151f);border:1px solid var(--line)}
+.stat strong{display:block;font-size:19px}
+.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.section-head p{margin:0}
+.games,.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px;margin-top:18px}
+.game,.product,.panel{background:linear-gradient(145deg,#151e2c,#101620);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 10px 30px #0002}
+.game{cursor:pointer;transition:.22s;position:relative;overflow:hidden}
+.game:hover,.product:hover{border-color:#438bff99;transform:translateY(-4px);box-shadow:0 15px 35px #287bff18}
+.game img{width:100%;height:135px;object-fit:cover;border-radius:11px;background:#202a3a}
+.game h3,.product h3{margin:13px 0 7px;font-size:15px}
+.game .muted{font-size:11px}
+.game-tag{font-size:10px;color:#80aaff;font-weight:900;letter-spacing:1px}
+.product img{width:100%;height:125px;object-fit:contain;border-radius:10px;background:#0c121c}
+.price{font-size:21px;font-weight:950;color:#ff6579;margin:12px 0}
+.product .btn{width:100%}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.category{background:#182336;color:#c7d5e9;border:1px solid #ffffff14}
+.category.active{background:linear-gradient(100deg,var(--red),#e34a6a);border-color:transparent;color:white}
+.form{display:grid;gap:10px;max-width:560px}
+.field{width:100%;padding:13px 14px;background:#0e1622;color:white;border:1px solid #ffffff20;border-radius:10px;outline:none}
+.field:focus{border-color:#398cff;box-shadow:0 0 0 3px #287bff20}
+.panel{margin:18px 0;padding:20px}
+.notice{background:linear-gradient(100deg,#ff304f18,#287bff18);border:1px solid #ffffff17;padding:14px 16px;border-radius:13px;color:#dce7f7;margin:15px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;padding:28px;color:#75849a;border-top:1px solid var(--line);margin-top:45px;font-size:12px}
+.admin-note{font-size:12px;color:#91a0b5;line-height:1.6}
+.snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.snowflake{position:absolute;top:-25px;color:#fff;opacity:.55;text-shadow:0 0 8px #9bcaff;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@media(max-width:850px){
+.sidebar{width:72px;padding:20px 9px}
+.logo{font-size:0;margin:5px 0 28px;text-align:center}
+.logo:after{content:"D";font-size:26px}
+.logo-sub,.side-label,.side-link span:not(.side-icon),.side-support{display:none}
+.side-link{justify-content:center;padding:13px 5px}
+.side-icon{font-size:20px}
+.main-area{margin-left:72px}
+.hero-art{right:3%;opacity:.35}
+.topbar{padding:0 15px}
 }
-@media(max-width:390px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.userbar .smallbtn{font-size:10px;padding:6px}}
+@media(max-width:560px){
+.topbar{height:65px}
+.top-caption{display:none}
+main{padding:20px 13px 45px}
+.stats{grid-template-columns:1fr}
+.games,.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game,.product{padding:9px}
+.game img{height:100px}
+.product img{height:90px}
+.hero{padding:24px 20px;min-height:260px}
+.hero-art{font-size:90px;top:auto;bottom:0;transform:none}
+.hero p{font-size:13px}
+.top-actions button{padding:9px;font-size:11px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap bar">
-<a class="logo" href="#" onclick="showPage('home');return false">DONAT <span>TJ</span></a>
-<nav class="nav">
-<button class="active" data-page="home" onclick="showPage('home')">Главная</button>
-<button data-page="games" onclick="showPage('games')">Игры</button>
-<button data-page="tournaments" onclick="showPage('tournaments')">Турниры</button>
-<button data-page="accounts" onclick="showPage('accounts')">Аккаунты</button>
-<button data-page="reviews" onclick="showPage('reviews')">Отзывы</button>
-<button data-page="top" onclick="showPage('top')">Топ</button>
-</nav>
-<div class="userbar">
-<button class="smallbtn" onclick="showPage('cart')">🛒 <span id="cartCount">0</span></button>
-<button class="smallbtn" onclick="showPage('account')">Кабинет</button>
-<button class="smallbtn" id="loginBtn" onclick="login()">Войти</button>
-</div>
-</div></header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">DONAT TJ</div>
+  <div class="logo-sub">GAME TOP-UP STORE</div>
+  <div class="side-label">МЕНЮ</div>
+  <button class="side-link active" onclick="showPage('home')"><span class="side-icon">⌂</span><span>Главная</span></button>
+  <button class="side-link" onclick="showPage('cart')"><span class="side-icon">▣</span><span>Корзина</span></button>
+  <div class="side-label">АККАУНТ</div>
+  <button class="side-link" onclick="showPage('adminLogin')"><span class="side-icon">⚙</span><span>Админ-панель</span></button>
+  <div class="side-support">Нужна помощь?<br><br><a href="https://t.me/protocol_x7" target="_blank" rel="noopener">Поддержка в Telegram ↗</a></div>
+</aside>
 
-<main class="wrap">
-<section id="page-home" class="page">
-<div class="hero"><div class="heroBox">
-<div><div class="eyebrow">БЫСТРО • УДОБНО • DONAT TJ</div>
-<h1>ПОПОЛНЯЙ ИГРЫ<br>ЛЕГКО И БЫСТРО</h1>
-<p>Игровые товары и услуги в Таджикистане</p></div><div class="heroBadge">❄️🎮</div>
-</div></div>
-<div class="ad"><div><strong>🎮 ИГРОВЫЕ НОВОСТИ</strong><br><small>GTA 6 • Call of Duty • Новинки игр</small></div><span class="status">DONAT TJ</span></div>
-<div class="section"><div class="sectionHead"><h2>Популярные игры</h2><button class="smallbtn" onclick="showPage('games')">Все игры →</button></div><div class="games" id="homeGames"></div></div>
-<div class="section"><div class="sectionHead"><h2>🔥 Скидки и предложения</h2></div><div id="homeDeals" class="list"></div></div>
+<div class="main-area">
+<header class="topbar">
+  <div class="top-caption">БЫСТРО • УДОБНО • DONAT TJ</div>
+  <div class="top-actions">
+    <button class="btn2" onclick="showPage('cart')">🛒 Корзина <span id="cartCount">0</span></button>
+    <button class="btn" onclick="showPage('adminLogin')">Администратор</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">✦ ИГРОВОЙ МАГАЗИН ТАДЖИКИСТАНА</div>
+      <h1>ПОПОЛНЯЙ ИГРЫ<br><span>ЛЕГКО И БЫСТРО</span></h1>
+      <p>Выбирай любимую игру, находи нужный пакет и отправляй заявку. Все цены указаны в сомони.</p>
+      <div class="hero-actions">
+        <button class="btn" onclick="document.getElementById('gamesSection').scrollIntoView({behavior:'smooth'})">Выбрать игру</button>
+        <button class="btn2" onclick="window.open('https://t.me/protocol_x7','_blank')">Связаться с нами</button>
+      </div>
+    </div>
+    <div class="hero-art">🎮</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>10+ игр</strong><span>Популярные игровые сервисы</span></div>
+    <div class="stat"><strong>TJS</strong><span>Цены в сомони</span></div>
+    <div class="stat"><strong>Поддержка</strong><span>Помощь через Telegram</span></div>
+  </div>
+
+  <div id="gamesSection" class="section-head">
+    <div><h2>Выбери свою игру</h2><p class="muted">Нажми на игру, чтобы посмотреть пакеты</p></div>
+    <span class="game-tag">КАТАЛОГ ИГР</span>
+  </div>
+  <div class="games" id="gamesList"></div>
 </section>
 
-<section id="page-games" class="page hidden"><div class="sectionHead"><h2>Выбери игру</h2><small>Нажми на игру</small></div><div class="games" id="allGames"></div></section>
-
-<section id="page-products" class="page hidden">
-<div class="sectionHead"><div><button class="smallbtn" onclick="showPage('games')">← Игры</button><h2 id="selectedGameTitle" style="display:inline-block;margin-left:8px">Товары</h2></div><span class="status">Магазин</span></div>
-<div class="panel"><div class="sectionHead"><h2>Категории</h2></div><div class="chips" id="productCategories"></div><div class="products" id="productList"></div></div>
+<section id="productsPage" class="page">
+  <button class="btn2" onclick="showPage('home')">← Назад</button>
+  <h1 id="gameTitle">Товары</h1>
+  <div class="notice">Перед оформлением уточни наличие и цену у поддержки.</div>
+  <h3>Категории</h3>
+  <div class="categories" id="categoryButtons"></div>
+  <div class="products" id="productsList"></div>
 </section>
 
-<section id="page-cart" class="page hidden"><div class="sectionHead"><h2>Корзина</h2></div><div class="panel"><div id="cartList"></div><div class="rowline"><b>Итого</b><strong class="price" id="cartTotal">0 TJS</strong></div><button class="primary" style="width:100%;margin-top:10px" onclick="checkout()">Оформить заказ</button></div></section>
+<section id="cart" class="page">
+  <h1>Корзина</h1>
+  <div id="cartList"></div>
+  <h2 id="cartTotal">Итого: 0 TJS</h2>
+  <button class="btn" onclick="checkout()">Оформить заявку</button>
+</section>
 
-<section id="page-account" class="page hidden"><div class="sectionHead"><h2>Личный кабинет</h2></div><div class="panel" id="accountInfo"></div><div class="sectionHead" style="margin-top:15px"><h2>Мои заказы</h2></div><div class="panel" id="myOrders"></div></section>
+<section id="adminLogin" class="page">
+  <h1>Вход администратора</h1>
+  <div class="panel">
+    <form class="form" id="loginForm">
+      <input class="field" id="adminEmail" type="email" placeholder="Email администратора" required>
+      <input class="field" id="adminPassword" type="password" placeholder="Пароль" required>
+      <button class="btn">Войти</button>
+    </form>
+    <p class="admin-note">Демо-режим: email администратора и временный пароль указаны в исходном коде. Не используй эту проверку как защиту рабочего сайта — для публикации подключи Firebase Authentication.</p>
+  </div>
+</section>
 
-<section id="page-accounts" class="page hidden"><div class="sectionHead"><h2>Игровые аккаунты</h2><button class="primary" onclick="openAccountForm()">＋ Подать объявление</button></div><div class="notice">Не публикуйте пароли и коды входа. Перед покупкой проверяйте правила игры.</div><div class="accountGrid" id="accountListings"></div></section>
+<section id="adminPage" class="page">
+  <h1>Панель администратора</h1>
+  <div class="row">
+    <button class="btn2" onclick="showPage('home')">На сайт</button>
+    <button class="btn2" onclick="logout()">Выйти</button>
+  </div>
 
-<section id="page-tournaments" class="page hidden"><div class="sectionHead"><h2>Турниры</h2></div><div class="list" id="tournamentsList"></div></section>
+  <div class="panel">
+    <h2>Добавить игру</h2>
+    <form class="form" id="gameForm">
+      <input class="field" id="newGameName" placeholder="Название игры" required>
+      <input class="field" id="newGameImage" type="url" placeholder="Ссылка на картинку">
+      <button class="btn">Добавить игру</button>
+    </form>
+  </div>
 
-<section id="page-reviews" class="page hidden"><div class="sectionHead"><h2>Отзывы игроков</h2><button class="primary" onclick="openReviewForm()">Оставить отзыв</button></div><div class="list" id="reviewsList"></div></section>
+  <div class="panel">
+    <h2>Управление категориями</h2>
+    <select class="field" id="adminGameSelect"></select>
+    <form class="form" id="categoryForm" style="margin-top:10px">
+      <input class="field" id="newCategoryName" placeholder="Например: Алмазы" required>
+      <button class="btn">Добавить категорию</button>
+    </form>
+    <div id="adminCategoriesList"></div>
+  </div>
 
-<section id="page-top" class="page hidden"><div class="sectionHead"><h2>🏆 Топ донатеров</h2></div><div class="panel" id="leaderboard"></div></section>
+  <div class="panel">
+    <h2>Добавить товар</h2>
+    <form class="form" id="productForm">
+      <select class="field" id="productGame" required></select>
+      <select class="field" id="productCategory" required></select>
+      <input class="field" id="productName" placeholder="Название товара" required>
+      <input class="field" id="productPrice" type="number" min="0" step="0.01" placeholder="Цена в сомони" required>
+      <input class="field" id="productImage" type="url" placeholder="Ссылка на картинку">
+      <button class="btn">Добавить товар</button>
+    </form>
+  </div>
 
-<section id="page-admin" class="page hidden">
-<div class="sectionHead"><h2>Панель администратора</h2></div>
-<div id="adminGate" class="panel"><p>Войдите Google-аккаунтом администратора.</p><button class="primary" onclick="login()">Войти</button></div>
-<div id="adminPanel" class="panel hidden"><div class="adminTabs" id="adminTabs">
-<button data-tab="products">Товары</button><button data-tab="games">Игры</button><button data-tab="events">Турниры/скидки</button><button data-tab="orders">Заказы</button><button data-tab="accounts">Аккаунты</button><button data-tab="reviews">Отзывы</button><button data-tab="top">Топ</button>
-</div><div id="adminContent"></div></div>
+  <div class="panel">
+    <h2>Все товары</h2>
+    <div id="adminProducts"></div>
+  </div>
 </section>
 </main>
 
-<footer class="footer"><div class="wrap"><div class="footerlinks"><span>Поддержка:</span><a href="https://t.me/protocol_x7" target="_blank" rel="noopener">@protocol_x7</a><a href="https://t.me/Chel_ovek_01" target="_blank" rel="noopener">@Chel_ovek_01</a><button class="smallbtn" onclick="showPage('admin')">Админ</button></div><p>DONAT TJ © 2026 · Цены в TJS (сомони). Заказы подтверждаются администратором.</p></div></footer>
+<footer>
+  DONAT TJ © 2026 · Поддержка: <a href="https://t.me/protocol_x7" style="color:#ff4545">@protocol_x7</a>
+</footer>
+</div>
+</div>
 
-<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalBox"><div class="modalTop"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
-<div id="toast" class="toast hidden"></div>
+<div class="snow-layer" id="snow"></div>
 
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import{getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,query,where,serverTimestamp,updateDoc}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import{getStorage,ref as storageRef,uploadBytes,getDownloadURL}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
-
-const firebaseConfig={
-apiKey:"AIzaSyBcsy7oxudekm5nphfgsirk6kTRGbOlOhA",
-authDomain:"donat-tj.firebaseapp.com",
-projectId:"donat-tj",
-storageBucket:"donat-tj.firebasestorage.app",
-messagingSenderId:"386419615115",
-appId:"1:386419615115:web:0ff20ddecb7019bfbcbb8e",
-measurementId:"G-S687CHHCC5"
-};
+<script>
 const ADMIN_EMAIL="akhmedhalimov649@gmail.com";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
-const $=id=>document.getElementById(id);
+const SUPPORT="https://t.me/protocol_x7";
 
 const defaultGames=[
-{id:"freefire",name:"FREE FIRE",emoji:"🔥",order:0,active:true},
-{id:"pubg",name:"PUBG MOBILE",emoji:"🎯",order:1,active:true},
-{id:"ml",name:"MOBILE LEGENDS",emoji:"⚔️",order:2,active:true},
-{id:"telegram",name:"TELEGRAM STARS",emoji:"⭐",order:3,active:true},
-{id:"steam",name:"STEAM",emoji:"🕹️",order:4,active:true},
-{id:"genshin",name:"GENSHIN IMPACT",emoji:"✨",order:5,active:true},
-{id:"roblox",name:"ROBLOX",emoji:"🧱",order:6,active:true},
-{id:"standoff",name:"STANDOFF 2",emoji:"🎮",order:7,active:true},
-{id:"coc",name:"CLASH OF CLANS",emoji:"🏰",order:8,active:true},
-{id:"cr",name:"CLASH ROYALE",emoji:"👑",order:9,active:true},
-{id:"brawl",name:"BRAWL STARS",emoji:"⭐",order:10,active:true}
+{id:"freefire",name:"FREE FIRE",image:"https://placehold.co/400x250/191919/ffffff?text=FREE+FIRE"},
+{id:"pubg",name:"PUBG MOBILE",image:"https://placehold.co/400x250/191919/ffffff?text=PUBG+MOBILE"},
+{id:"standoff2",name:"STANDOFF 2",image:"https://placehold.co/400x250/191919/ffffff?text=STANDOFF+2"},
+{id:"brawlstars",name:"BRAWL STARS",image:"https://placehold.co/400x250/191919/ffffff?text=BRAWL+STARS"},
+{id:"clashofclans",name:"CLASH OF CLANS",image:"https://placehold.co/400x250/191919/ffffff?text=CLASH+OF+CLANS"},
+{id:"clashroyale",name:"CLASH ROYALE",image:"https://placehold.co/400x250/191919/ffffff?text=CLASH+ROYALE"},
+{id:"mobilelegends",name:"MOBILE LEGENDS",image:"https://placehold.co/400x250/191919/ffffff?text=MOBILE+LEGENDS"},
+{id:"genshin",name:"GENSHIN IMPACT",image:"https://placehold.co/400x250/191919/ffffff?text=GENSHIN"},
+{id:"steam",name:"STEAM",image:"https://placehold.co/400x250/191919/ffffff?text=STEAM"},
+{id:"telegram",name:"TELEGRAM",image:"https://placehold.co/400x250/191919/ffffff?text=TELEGRAM"}
 ];
 
-let user=null,isAdmin=false,games=[...defaultGames],categories=[],products=[],events=[];
-let orders=[],adminOrders=[],listings=[],allListings=[],reviews=[],allReviews=[],leaders=[];
-let cart=[],selectedGame=null,selectedCategory="Все",adminTab="products";
-let publicUnsubs=[],adminUnsubs=[],toastTimer;
-
-const money=n=>`${Number(n||0).toFixed(2).replace(/\.00$/,"")} TJS`;
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(m){$("toast").textContent=m;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
-function modal(t,h){$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.remove("hidden")}
-window.closeModal=()=>$("modal").classList.add("hidden");
-
-window.showPage=n=>{
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-$("page-"+n)?.classList.remove("hidden");
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===n));
-if(n==="cart")renderCart();if(n==="account")renderAccount();if(n==="accounts")renderListings();
-if(n==="tournaments")renderEvents();if(n==="reviews")renderReviews();if(n==="top")renderLeaders();
-if(n==="admin")renderAdminGate();
-window.scrollTo({top:0,behavior:"smooth"});
+const defaultCategories={
+freefire:["Алмазы","Ваучеры","Пропуск прокачки"],
+pubg:["UC","PRIME","Предметы"],
+standoff2:["Золото","Промокоды","Предметы"],
+brawlstars:["Гемы","Бравлеры","Скины"],
+clashofclans:["Самоцветы","Золото","Ресурсы"],
+clashroyale:["Самоцветы","Золото","Пропуск"],
+mobilelegends:["Алмазы","Пропуск","Предметы"],
+genshin:["Кристаллы","Благословение","Наборы"],
+steam:["Баланс","Подарочные карты","Игры"],
+telegram:["Звёзды","Premium","Подарки"]
 };
 
-window.login=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());toast("Вход выполнен")}catch(e){toast("Ошибка Google: "+e.message)}};
-window.logout=async()=>{try{await signOut(auth);toast("Вы вышли из аккаунта")}catch(e){toast(e.message)}};
+let games=JSON.parse(localStorage.getItem("dtj_games")||"null")||defaultGames;
+let categories=JSON.parse(localStorage.getItem("dtj_categories")||"null")||{};
+let products=JSON.parse(localStorage.getItem("dtj_products")||"[]");
+let cart=JSON.parse(localStorage.getItem("dtj_cart")||"[]");
+let currentGame=null,activeCategory="all",isAdmin=false;
 
-function stopListeners(){publicUnsubs.forEach(f=>f());adminUnsubs.forEach(f=>f());publicUnsubs=[];adminUnsubs=[]}
-function watch(col,cb,isAdminWatch=false){
-const unsub=onSnapshot(collection(db,col),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>toast("Firebase: "+e.message));
-(isAdminWatch?adminUnsubs:publicUnsubs).push(unsub);
+function save(){
+ localStorage.setItem("dtj_games",JSON.stringify(games));
+ localStorage.setItem("dtj_categories",JSON.stringify(categories));
+ localStorage.setItem("dtj_products",JSON.stringify(products));
+ localStorage.setItem("dtj_cart",JSON.stringify(cart));
 }
-function listenData(){
-stopListeners();
-watch("games",v=>{games=v.length?v.filter(x=>x.active!==false).sort((a,b)=>(a.order??0)-(b.order??0)):[...defaultGames];renderGames();renderProducts();if(isAdmin)renderAdmin()});
-watch("categories",v=>{categories=v.filter(x=>x.active!==false);renderProducts()});
-watch("products",v=>{products=v.filter(x=>x.active!==false).sort((a,b)=>(a.order??0)-(b.order??0));renderProducts();if(isAdmin&&adminTab==="products")renderAdmin()});
-watch("events",v=>{events=v.filter(x=>x.active!==false);renderDeals();renderEvents()});
-watch("reviews",v=>{reviews=v.filter(x=>x.approved===true);renderReviews()});
-watch("leaderboard",v=>{leaders=v.filter(x=>x.visible!==false).sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0));renderLeaders()});
-watch("listings",v=>{listings=v.filter(x=>x.status==="approved");renderListings()});
-orders=[];
-if(user){
-const unsub=onSnapshot(query(collection(db,"orders"),where("userId","==",user.uid)),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderAccount()},e=>toast(e.message));
-publicUnsubs.push(unsub);
-}else renderAccount();
-if(isAdmin){
-watch("orders",v=>{adminOrders=v.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));if(adminTab==="orders")renderAdmin()},true);
-watch("listings",v=>{allListings=v;if(adminTab==="accounts")renderAdmin()},true);
-watch("reviews",v=>{allReviews=v;if(adminTab==="reviews")renderAdmin()},true);
-}else{adminOrders=[];allListings=[];allReviews=[]}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".side-link").forEach(b=>b.classList.remove("active"));
+ const side=document.querySelector(`.side-link[onclick="showPage('${id}')"]`);
+ if(side)side.classList.add("active");
+ if(id==="home")renderGames();
+ if(id==="cart")renderCart();
+ if(id==="adminPage")renderAdmin();
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function ensureCategories(gameId){
+ if(!categories[gameId]){
+  categories[gameId]=(defaultCategories[gameId]||["Основные товары","Наборы","Предметы"]).map((name,i)=>({id:gameId+"_cat_"+i,name}));
+  save();
+ }
 }
 
 function renderGames(){
-const html=games.map(g=>`<button class="game" onclick="openGame('${safe(g.id)}')"><span class="emoji">${safe(g.emoji||"🎮")}</span><b>${safe(g.name)}</b><small>Открыть товары →</small></button>`).join("");
-$("homeGames").innerHTML=html;$("allGames").innerHTML=html;
+ document.getElementById("gamesList").innerHTML=games.map(g=>`
+ <div class="game" onclick="openGame('${g.id}')">
+ <img src="${escapeHTML(g.image||"")}" alt="${escapeHTML(g.name)}">
+ <h3>${escapeHTML(g.name)}</h3>
+ <span class="muted">Посмотреть товары →</span>
+ </div>`).join("");
 }
-window.openGame=id=>{selectedGame=games.find(g=>g.id===id)||null;selectedCategory="Все";$("selectedGameTitle").textContent=selectedGame?.name||"Товары";renderProducts();showPage("products")};
+
+function openGame(id){
+ currentGame=games.find(g=>g.id===id);
+ if(!currentGame)return;
+ ensureCategories(id);
+ activeCategory="all";
+ document.getElementById("gameTitle").textContent=currentGame.name;
+ showPage("productsPage");
+ renderCategories();
+ renderProducts();
+}
+
+function renderCategories(){
+ const list=categories[currentGame.id]||[];
+ document.getElementById("categoryButtons").innerHTML=
+ `<button class="category ${activeCategory==="all"?"active":""}" onclick="selectCategory('all')">Все</button>`+
+ list.map(c=>`<button class="category ${activeCategory===c.id?"active":""}" onclick="selectCategory('${c.id}')">${escapeHTML(c.name)}</button>`).join("");
+}
+
+function selectCategory(id){
+ activeCategory=id;
+ renderCategories();
+ renderProducts();
+}
 
 function renderProducts(){
-const gp=products.filter(p=>!selectedGame||p.gameId===selectedGame.id);
-const filtered=gp.filter(p=>selectedCategory==="Все"||p.category===selectedCategory);
-const relevant=categories.filter(c=>!c.gameId||c.gameId==="all"||c.gameId===selectedGame?.id).map(c=>c.name);
-const cats=["Все",...new Set([...relevant,...gp.map(p=>p.category).filter(Boolean)])];
-$("productCategories").innerHTML=cats.map(c=>`<button class="chip ${selectedCategory===c?"active":""}" onclick="chooseCategory('${safe(c)}')">${safe(c)}</button>`).join("");
-$("productList").innerHTML=filtered.map(p=>`<div class="product">${p.image?`<img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy">`:""}<h3>${safe(p.name)}</h3>${p.badge?`<span class="tag">${safe(p.badge)}</span>`:""}<div class="muted">${safe(p.description||p.category||"")}</div><div class="price">${money(p.price)}</div><button class="primary" onclick="addToCart('${safe(p.id)}')">В корзину</button></div>`).join("")||'<div class="empty">Товаров пока нет.</div>';
+ if(!currentGame)return;
+ let list=products.filter(p=>p.gameId===currentGame.id);
+ if(activeCategory!=="all")list=list.filter(p=>p.categoryId===activeCategory);
+ document.getElementById("productsList").innerHTML=list.length?list.map(p=>`
+ <div class="product">
+ <img src="${escapeHTML(p.image||"https://placehold.co/300x180/222/fff?text=DONAT+TJ")}" alt="">
+ <h3>${escapeHTML(p.name)}</h3>
+ <div class="price">${Number(p.price).toFixed(2)} TJS</div>
+ <button class="btn" onclick="addToCart('${p.id}')">В корзину</button>
+ </div>`).join(""):"<p class='muted'>В этой категории пока нет товаров.</p>";
 }
-window.chooseCategory=c=>{selectedCategory=c;renderProducts()};
 
-window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const old=cart.find(x=>x.id===id);if(old)old.qty++;else cart.push({...p,qty:1});renderCart();toast("Добавлено в корзину")};
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ cart.push({...p});
+ save();
+ updateCount();
+ alert("Добавлено в корзину!");
+}
+
+function updateCount(){
+ document.getElementById("cartCount").textContent=cart.length;
+}
+
 function renderCart(){
-$("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
-$("cartList").innerHTML=cart.map(x=>`<div class="rowline"><div><b>${safe(x.name)}</b><div class="muted">${money(x.price)} × ${x.qty}</div></div><div class="btnrow"><button class="smallbtn" onclick="changeQty('${safe(x.id)}',-1)">−</button><button class="smallbtn" onclick="changeQty('${safe(x.id)}',1)">+</button></div></div>`).join("")||'<div class="empty">Корзина пустая.</div>';
-$("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
-}
-window.changeQty=(id,n)=>{const x=cart.find(p=>p.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);renderCart()};
-window.checkout=()=>{
-if(!user){toast("Сначала войдите через Google");login();return}
-if(!cart.length){toast("Корзина пустая");return}
-modal("Оформление заказа",`<div class="notice">Оплата подтверждается администратором. Не отправляйте данные банковской карты.</div><label>Способ оплаты</label><select id="pay"><option>Dushanbe City</option><option>Alif Bank</option><option>Корти миллӣ</option><option>Visa / Mastercard</option><option>Уточнить у администратора</option></select><label>Игровой ID / комментарий</label><textarea id="orderNote" rows="3" placeholder="Укажи ID игрока"></textarea><button class="primary" style="width:100%;margin-top:10px" onclick="sendOrder()">Отправить заказ</button>`)
-};
-window.sendOrder=async()=>{
-if(!user)return toast("Войдите в аккаунт");
-try{
-const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-await addDoc(collection(db,"orders"),{userId:user.uid,email:user.email,items:cart.map(x=>({id:x.id,name:x.name,price:Number(x.price),qty:x.qty})),total,payment:$("pay").value,note:$("orderNote").value.trim(),status:"Новый",createdAt:serverTimestamp()});
-cart=[];renderCart();closeModal();toast("Заказ отправлен!");showPage("account")
-}catch(e){toast("Ошибка: "+e.message)}
-};
-
-function renderAccount(){
-if(!user){$("accountInfo").innerHTML='<p class="muted">Войдите через Google, чтобы увидеть заказы.</p><button class="primary" onclick="login()">Войти через Google</button>';$("myOrders").innerHTML="";return}
-$("accountInfo").innerHTML=`<div class="rowline"><div><b>${safe(user.displayName||"Игрок")}</b><div class="muted">${safe(user.email)}</div></div><button class="danger" onclick="logout()">Выйти</button></div>`;
-$("myOrders").innerHTML=orders.map(o=>`<div class="cardmini"><div class="rowline"><b>Заказ</b><span class="status ${o.status==="Оплачен"?"ok":"wait"}">${safe(o.status||"Новый")}</span></div><div>${(o.items||[]).map(x=>safe(x.name)+" × "+Number(x.qty||1)).join(", ")}</div><b>${money(o.total)}</b><div class="muted">${safe(o.payment)} · ${safe(o.note)}</div></div>`).join("")||'<div class="empty">Заказов пока нет.</div>';
+ document.getElementById("cartList").innerHTML=cart.length?cart.map((p,i)=>`
+ <div class="cart-item">
+ <span>${escapeHTML(p.name)} — ${Number(p.price).toFixed(2)} TJS</span>
+ <button class="btn2" onclick="removeCartItem(${i})">Удалить</button>
+ </div>`).join(""):"<p class='muted'>Корзина пуста.</p>";
+ document.getElementById("cartTotal").textContent="Итого: "+cart.reduce((s,p)=>s+Number(p.price),0).toFixed(2)+" TJS";
 }
 
-function renderDeals(){$("homeDeals").innerHTML=events.filter(x=>x.type==="discount").map(x=>`<div class="cardmini"><b>🔥 ${safe(x.title)}</b><div class="muted">${safe(x.description)} ${safe(x.date)}</div></div>`).join("")||'<div class="empty">Скидки скоро появятся.</div>'}
-function renderEvents(){$("tournamentsList").innerHTML=events.filter(x=>x.type==="tournament").map(x=>`<div class="cardmini"><h3>${safe(x.title)}</h3><p>${safe(x.description)}</p><small class="muted">${safe(x.date)}</small></div>`).join("")||'<div class="empty">Турниров пока нет.</div>'}
-function renderReviews(){$("reviewsList").innerHTML=reviews.map(x=>`<div class="cardmini"><b>${safe(x.name)}</b> <span class="star">${"★".repeat(Math.min(5,Math.max(1,Number(x.rating)||5)))}</span><p>${safe(x.text)}</p></div>`).join("")||'<div class="empty">Отзывов пока нет.</div>'}
-window.openReviewForm=()=>{if(!user){login();return}modal("Оставить отзыв",`<label>Оценка</label><select id="rRating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><label>Текст отзыва</label><textarea id="rText" rows="3"></textarea><button class="primary" style="width:100%;margin-top:10px" onclick="submitReview()">Отправить на проверку</button>`)};
-window.submitReview=async()=>{try{const text=$("rText").value.trim();if(!text)return toast("Напишите отзыв");await addDoc(collection(db,"reviews"),{userId:user.uid,name:user.displayName||"Игрок",rating:Number($("rRating").value),text,approved:false,createdAt:serverTimestamp()});closeModal();toast("Отзыв отправлен на проверку")}catch(e){toast(e.message)}};
-function renderLeaders(){$("leaderboard").innerHTML=leaders.map((x,i)=>`<div class="rowline"><b>${i+1}. ${safe(x.name)}</b><strong>${money(x.amount)}</strong></div>`).join("")||'<div class="empty">Топ пока пуст.</div>'}
+function removeCartItem(i){
+ cart.splice(i,1);
+ save();
+ renderCart();
+ updateCount();
+}
 
-window.openAccountForm=()=>{
-if(!user){login();return}
-modal("Подать объявление",`<div class="notice">Не указывай пароли, коды подтверждения и личные данные.</div><label>Название</label><input id="aTitle" placeholder="Аккаунт PUBG"><label>Игра</label><select id="aGame">${games.map(g=>`<option value="${safe(g.id)}">${safe(g.name)}</option>`).join("")}</select><label>Уровень / характеристики</label><input id="aLevel"><label>Цена TJS</label><input id="aPrice" type="number" min="0"><label>Описание</label><textarea id="aDesc" rows="3"></textarea><label>Фото</label><input id="aImage" type="file" accept="image/*"><button class="primary" style="width:100%;margin-top:10px" onclick="submitListing()">Отправить</button>`)
-};
-window.submitListing=async()=>{
-try{
-const title=$("aTitle").value.trim(),price=Number($("aPrice").value);
-if(!title||!Number.isFinite(price)||price<=0)return toast("Заполни название и правильную цену");
-const file=$("aImage").files[0];let image="";
-if(file){if(file.size>5*1024*1024)return toast("Фото должно быть меньше 5 МБ");if(!file.type.startsWith("image/"))return toast("Выбери изображение");const r=storageRef(storage,"listings/"+user.uid+"/"+Date.now());await uploadBytes(r,file);image=await getDownloadURL(r)}
-await addDoc(collection(db,"listings"),{userId:user.uid,email:user.email,title,gameId:$("aGame").value,level:$("aLevel").value.trim(),price,description:$("aDesc").value.trim(),image,status:"pending",createdAt:serverTimestamp()});
-closeModal();toast("Объявление отправлено на проверку")
-}catch(e){toast("Ошибка: "+e.message)}
-};
-function renderListings(){$("accountListings").innerHTML=listings.map(x=>`<div class="cardmini">${x.image?`<img src="${safe(x.image)}" alt="">`:""}<h3>${safe(x.title)}</h3><div class="muted">${safe(games.find(g=>g.id===x.gameId)?.name||x.gameId)} · ${safe(x.level)}</div><p>${safe(x.description)}</p><b class="price">${money(x.price)}</b></div>`).join("")||'<div class="empty">Объявлений пока нет.</div>'}
+function checkout(){
+ if(!cart.length)return alert("Корзина пуста.");
+ const total=cart.reduce((s,p)=>s+Number(p.price),0).toFixed(2);
+ const lines=cart.map(p=>p.name+" — "+p.price+" TJS").join("\n");
+ const message="Здравствуйте! Хочу оформить заказ DONAT TJ:\n"+lines+"\nИтого: "+total+" TJS\nПожалуйста, уточните наличие и способ оплаты.";
+ window.open(SUPPORT+"?text="+encodeURIComponent(message),"_blank");
+}
 
-function renderAdminGate(){$("adminGate").classList.toggle("hidden",isAdmin);$("adminPanel").classList.toggle("hidden",!isAdmin);if(isAdmin)renderAdmin()}
-$("adminTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;adminTab=b.dataset.tab;renderAdmin()});
 function renderAdmin(){
-if(!isAdmin)return;
-const tabs=[["products","Товары"],["games","Игры"],["events","Турниры/скидки"],["orders","Заказы"],["accounts","Аккаунты"],["reviews","Отзывы"],["top","Топ"]];
-$("adminTabs").innerHTML=tabs.map(([id,n])=>`<button class="${adminTab===id?"active":""}" data-tab="${id}">${n}</button>`).join("");
-const views={products:adminProducts,games:adminGames,events:adminEvents,orders:adminOrdersView,accounts:adminListingsView,reviews:adminReviewsView,top:adminLeaders};
-$("adminContent").innerHTML=views[adminTab]();
+ const gameOptions=games.map(g=>`<option value="${g.id}">${escapeHTML(g.name)}</option>`).join("");
+ document.getElementById("adminGameSelect").innerHTML=gameOptions;
+ document.getElementById("productGame").innerHTML=gameOptions;
+ renderAdminCategories();
+ renderProductCategoryOptions();
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`
+ <div class="cart-item">
+ <span>${escapeHTML(p.name)} — ${p.price} TJS</span>
+ <button class="btn2" onclick="deleteProduct('${p.id}')">Удалить</button>
+ </div>`).join("")||"<p>Товаров пока нет.</p>";
 }
 
-function adminProducts(){
-return `<div class="miniTitle">Добавить товар</div><div class="grid2"><div><label>Игра</label><select id="pGame">${games.map(g=>`<option value="${safe(g.id)}">${safe(g.name)}</option>`).join("")}</select></div><div><label>Категория</label><input id="pCat" placeholder="Алмазы / UC / Золото"></div></div><label>Название товара</label><input id="pName" placeholder="100 алмазов"><div class="grid2"><div><label>Цена TJS</label><input id="pPrice" type="number" min="0" step="0.01"></div><div><label>Порядок</label><input id="pOrder" type="number" value="0"></div></div><label>Фото URL</label><input id="pImage" placeholder="https://..."><label>Описание</label><input id="pDesc"><label>Метка</label><input id="pBadge" placeholder="Популярное / Скидка"><button class="primary" style="margin-top:10px" onclick="saveProduct()">Добавить товар</button><div class="miniTitle">Товары на сайте</div>${products.map(p=>`<div class="rowline"><div><b>${safe(p.name)}</b><div class="muted">${money(p.price)} · ${safe(p.category)}</div></div><div class="btnrow"><button class="smallbtn" onclick="editProduct('${safe(p.id)}')">Изменить</button><button class="dangerOutline" onclick="deleteItem('products','${safe(p.id)}')">Удалить</button></div></div>`).join("")||'<div class="empty">Товаров нет.</div>'}`
+function renderAdminCategories(){
+ const id=document.getElementById("adminGameSelect").value;
+ if(!id)return;
+ ensureCategories(id);
+ document.getElementById("adminCategoriesList").innerHTML=(categories[id]||[]).map(c=>`
+ <div class="cart-item">
+ <span>${escapeHTML(c.name)}</span>
+ <button class="btn2" onclick="deleteCategory('${id}','${c.id}')">Удалить</button>
+ </div>`).join("");
 }
-window.saveProduct=async()=>{try{const data={gameId:$("pGame").value,category:$("pCat").value.trim()||"Другое",name:$("pName").value.trim(),price:Number($("pPrice").value),order:Number($("pOrder").value)||0,image:$("pImage").value.trim(),description:$("pDesc").value.trim(),badge:$("pBadge").value.trim(),active:true};if(!data.name||!Number.isFinite(data.price)||data.price<0)return toast("Проверьте название и цену");await addDoc(collection(db,"products"),data);toast("Товар добавлен")}catch(e){toast(e.message)}};
-window.editProduct=id=>{const p=products.find(x=>x.id===id);if(!p)return;modal("Изменить товар",`<label>Название</label><input id="editName" value="${safe(p.name)}"><label>Категория</label><input id="editCat" value="${safe(p.category)}"><label>Цена TJS</label><input id="editPrice" type="number" value="${Number(p.price)}"><label>Порядок</label><input id="editOrder" type="number" value="${Number(p.order)||0}"><label>Фото URL</label><input id="editImage" value="${safe(p.image||"")}"><label>Описание</label><input id="editDesc" value="${safe(p.description||"")}"><button class="primary" style="width:100%;margin-top:10px" onclick="updateProduct('${safe(id)}')">Сохранить</button>`)};
-window.updateProduct=async id=>{try{const price=Number($("editPrice").value);if(!Number.isFinite(price)||price<0)return toast("Неправильная цена");await updateDoc(doc(db,"products",id),{name:$("editName").value.trim(),category:$("editCat").value.trim(),price,order:Number($("editOrder").value)||0,image:$("editImage").value.trim(),description:$("editDesc").value.trim()});closeModal();toast("Изменения сохранены")}catch(e){toast(e.message)}};
 
-function adminGames(){
-return `<div class="miniTitle">Добавить игру</div><div class="grid2"><div><label>Название</label><input id="gName"></div><div><label>Эмодзи</label><input id="gEmoji" value="🎮"></div></div><label>Порядок</label><input id="gOrder" type="number" value="0"><button class="primary" style="margin-top:8px" onclick="saveGame()">Добавить игру</button><div class="miniTitle">Список игр</div>${games.map(g=>`<div class="rowline"><b>${safe(g.emoji)} ${safe(g.name)}</b><button class="dangerOutline" onclick="deleteItem('games','${safe(g.id)}')">Удалить</button></div>`).join("")}<div class="miniTitle">Категории</div><label>Название категории</label><input id="cName"><label>Для игры</label><select id="cGame"><option value="all">Все игры</option>${games.map(g=>`<option value="${safe(g.id)}">${safe(g.name)}</option>`).join("")}</select><button class="primary" style="margin-top:8px" onclick="saveCategory()">Добавить категорию</button>${categories.map(c=>`<div class="rowline">${safe(c.name)}<button class="dangerOutline" onclick="deleteItem('categories','${safe(c.id)}')">Удалить</button></div>`).join("")}`
+function renderProductCategoryOptions(){
+ const id=document.getElementById("productGame").value;
+ ensureCategories(id);
+ document.getElementById("productCategory").innerHTML=(categories[id]||[]).map(c=>
+ `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
 }
-window.saveGame=async()=>{try{const name=$("gName").value.trim();if(!name)return toast("Введите название");const id="game-"+crypto.randomUUID().slice(0,8);await setDoc(doc(db,"games",id),{name,emoji:$("gEmoji").value||"🎮",order:Number($("gOrder").value)||0,active:true});toast("Игра добавлена")}catch(e){toast(e.message)}};
-window.saveCategory=async()=>{try{const name=$("cName").value.trim();if(!name)return toast("Введите категорию");await addDoc(collection(db,"categories"),{name,gameId:$("cGame").value,active:true,order:categories.length});toast("Категория добавлена")}catch(e){toast(e.message)}};
 
-function adminEvents(){return `<div class="miniTitle">Добавить турнир или скидку</div><label>Тип</label><select id="eType"><option value="tournament">Турнир</option><option value="discount">Скидка</option></select><label>Название</label><input id="eTitle"><label>Описание</label><textarea id="eDesc" rows="2"></textarea><label>Дата / срок</label><input id="eDate"><button class="primary" style="margin-top:8px" onclick="saveEvent()">Опубликовать</button><div class="miniTitle">Опубликовано</div>${events.map(e=>`<div class="rowline"><b>${safe(e.title)}</b><button class="dangerOutline" onclick="deleteItem('events','${safe(e.id)}')">Удалить</button></div>`).join("")}`}
-window.saveEvent=async()=>{try{const title=$("eTitle").value.trim();if(!title)return toast("Введите название");await addDoc(collection(db,"events"),{type:$("eType").value,title,description:$("eDesc").value.trim(),date:$("eDate").value.trim(),active:true,createdAt:serverTimestamp()});toast("Опубликовано")}catch(e){toast(e.message)}};
+function deleteProduct(id){
+ if(!confirm("Удалить этот товар?"))return;
+ products=products.filter(p=>p.id!==id);
+ save();
+ renderAdmin();
+}
 
-function adminOrdersView(){return adminOrders.map(o=>`<div class="cardmini"><div class="rowline"><b>${safe(o.email||o.userId)}</b><span class="status">${safe(o.status||"Новый")}</span></div><div>${(o.items||[]).map(x=>safe(x.name)+" × "+Number(x.qty||1)).join(", ")}</div><b>${money(o.total)}</b><div class="muted">${safe(o.payment)} · ${safe(o.note)}</div><div class="btnrow" style="margin-top:8px"><button class="success" onclick="setOrderStatus('${safe(o.id)}','Оплачен')">Оплачен</button><button class="smallbtn" onclick="setOrderStatus('${safe(o.id)}','В обработке')">В обработке</button><button class="dangerOutline" onclick="setOrderStatus('${safe(o.id)}','Отменён')">Отменить</button></div></div>`).join("")||'<div class="empty">Заказов пока нет.</div>'}
-window.setOrderStatus=async(id,status)=>{try{await updateDoc(doc(db,"orders",id),{status});toast("Статус изменён")}catch(e){toast(e.message)}};
+function deleteCategory(gameId,categoryId){
+ if(products.some(p=>p.gameId===gameId&&p.categoryId===categoryId))
+  return alert("Сначала удали товары из этой категории.");
+ if(!confirm("Удалить категорию?"))return;
+ categories[gameId]=categories[gameId].filter(c=>c.id!==categoryId);
+ save();
+ renderAdminCategories();
+ renderProductCategoryOptions();
+}
 
-function adminListingsView(){return allListings.filter(x=>x.status==="pending"||x.status==="rejected").map(x=>`<div class="cardmini">${x.image?`<img src="${safe(x.image)}" alt="" style="width:100%;max-height:140px;object-fit:contain">`:""}<b>${safe(x.title)}</b><p>${safe(x.email)} · ${safe(x.gameId)} · ${money(x.price)}</p><p>${safe(x.description)}</p><div class="btnrow"><button class="success" onclick="moderateListing('${safe(x.id)}','approved')">Одобрить</button><button class="dangerOutline" onclick="moderateListing('${safe(x.id)}','rejected')">Отклонить</button></div></div>`).join("")||'<div class="empty">Нет объявлений на проверке.</div>'}
-window.moderateListing=async(id,status)=>{try{await updateDoc(doc(db,"listings",id),{status});toast("Статус объявления изменён")}catch(e){toast(e.message)}};
+document.getElementById("adminGameSelect").addEventListener("change",renderAdminCategories);
+document.getElementById("productGame").addEventListener("change",renderProductCategoryOptions);
 
-function adminReviewsView(){return allReviews.filter(x=>!x.approved).map(x=>`<div class="cardmini"><b>${safe(x.name)}</b><p>${safe(x.text)}</p><div class="btnrow"><button class="success" onclick="approveReview('${safe(x.id)}')">Одобрить</button><button class="dangerOutline" onclick="deleteItem('reviews','${safe(x.id)}')">Удалить</button></div></div>`).join("")||'<div class="empty">Нет отзывов на проверке.</div>'}
-window.approveReview=async id=>{try{await updateDoc(doc(db,"reviews",id),{approved:true});toast("Отзыв опубликован")}catch(e){toast(e.message)}};
-
-function adminLeaders(){return `<div class="miniTitle">Добавить участника</div><label>Имя</label><input id="lName"><label>Сумма донатов TJS</label><input id="lAmount" type="number" min="0"><button class="primary" style="margin-top:8px" onclick="saveLeader()">Добавить</button>${leaders.map(x=>`<div class="rowline">${safe(x.name)} — ${money(x.amount)}<button class="dangerOutline" onclick="deleteItem('leaderboard','${safe(x.id)}')">Удалить</button></div>`).join("")}`}
-window.saveLeader=async()=>{try{const name=$("lName").value.trim(),amount=Number($("lAmount").value);if(!name)return toast("Введите имя");if(!Number.isFinite(amount)||amount<0)return toast("Введите правильную сумму");await addDoc(collection(db,"leaderboard"),{name,amount,visible:true});toast("Добавлено")}catch(e){toast(e.message)}};
-
-window.deleteItem=async(col,id)=>{if(!confirm("Точно удалить?"))return;try{await deleteDoc(doc(db,col,id));toast("Удалено")}catch(e){toast(e.message)}};
-
-onAuthStateChanged(auth,u=>{
-user=u;
-isAdmin=!!u&&u.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
-$("loginBtn").textContent=u?"Выйти":"Войти";
-$("loginBtn").onclick=u?logout:login;
-listenData();renderAccount();renderAdminGate();
+document.getElementById("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ if(email===ADMIN_EMAIL&&password==="DONAT-TJ-DEMO"){
+  isAdmin=true;
+  showPage("adminPage");
+ }else{
+  alert("Неверные данные. Проверь email и пароль.");
+ }
 });
-renderGames();renderCart();renderAccount();
+
+function logout(){
+ isAdmin=false;
+ showPage("home");
+}
+
+document.getElementById("gameForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!isAdmin)return;
+ const name=document.getElementById("newGameName").value.trim();
+ const image=document.getElementById("newGameImage").value.trim();
+ if(!name)return;
+ games.push({id:"game_"+Date.now(),name,image});
+ save();
+ e.target.reset();
+ renderAdmin();
+});
+
+document.getElementById("categoryForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!isAdmin)return;
+ const id=document.getElementById("adminGameSelect").value;
+ const name=document.getElementById("newCategoryName").value.trim();
+ if(!id||!name)return;
+ ensureCategories(id);
+ categories[id].push({id:"cat_"+Date.now(),name});
+ save();
+ e.target.reset();
+ renderAdminCategories();
+ renderProductCategoryOptions();
+});
+
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!isAdmin)return;
+ const gameId=document.getElementById("productGame").value;
+ const categoryId=document.getElementById("productCategory").value;
+ const name=document.getElementById("productName").value.trim();
+ const price=Number(document.getElementById("productPrice").value);
+ const image=document.getElementById("productImage").value.trim();
+ if(!gameId||!categoryId||!name||!Number.isFinite(price)||price<0)return alert("Проверь данные товара.");
+ products.push({id:"product_"+Date.now(),gameId,categoryId,name,price,image});
+ save();
+ e.target.reset();
+ renderAdmin();
+ alert("Товар добавлен!");
+});
+
+renderGames();
+updateCount();
+
+(function snow(){
+ const layer=document.getElementById("snow");
+ if(!layer)return;
+ for(let i=0;i<38;i++){
+  const f=document.createElement("span");
+  f.className="snowflake";
+  f.textContent="❄";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*13)+"px";
+  f.style.animationDuration=(8+Math.random()*13)+"s";
+  f.style.animationDelay=(-Math.random()*18)+"s";
+  layer.appendChild(f);
+ }
+})();
 </script>
 </body>
 </html>
