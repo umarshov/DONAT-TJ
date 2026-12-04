@@ -681,18 +681,23 @@ try{await deleteDoc(doc(db,"reviews",id));await loadAdminReviews();}catch(e){ale
 
 /* Зимний снег */
 (function snow(){
-const layer=document.getElementById("snow");
-for(let i=0;i<35;i++){
-const f=document.createElement("span");f.className="snowflake";f.textContent="❄";
-f.style.left=Math.random()*100+"%";
-f.style.fontSize=(8+Math.random()*13)+"px";
-f.style.animationDuration=(7+Math.random()*12)+"s";
-f.style.animationDelay=(-Math.random()*15)+"s";
-layer.appendChild(f);
-}
+  const layer=document.getElementById("snow");
+  for(let i=0;i<35;i++){
+    const f=document.createElement("span");
+    f.className="snowflake";
+    f.textContent="❄";
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=(8+Math.random()*13)+"px";
+    f.style.animationDuration=(7+Math.random()*12)+"s";
+    f.style.animationDelay=(-Math.random()*15)+"s";
+    layer.appendChild(f);
+  }
 })();
 
-listenGames();renderGames();updateCount();
+listenGames();
+renderGames();
+updateCount();
+loadPublicReviews();
 </script>
 </body>
 </html>
