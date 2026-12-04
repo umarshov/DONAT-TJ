@@ -593,6 +593,16 @@ stopOrdersListener=onSnapshot(collection(db,"orders"),snap=>{
   }
 
   firstOrdersSnapshot=false;
+  const allOrders=snap.docs.map(d=>d.data());
+
+document.getElementById("newOrdersCount").textContent=
+allOrders.filter(o=>(o.status||"Новая заявка")==="Новая заявка").length;
+
+document.getElementById("processingOrdersCount").textContent=
+allOrders.filter(o=>o.status==="В обработке").length;
+
+document.getElementById("confirmedOrdersCount").textContent=
+allOrders.filter(o=>o.status==="Подтверждён").length;
 
   if(snap.empty){
     box.innerHTML="<p class='muted'>Заказов пока нет.</p>";
