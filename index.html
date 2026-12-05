@@ -322,7 +322,8 @@ function allGames(){
       return {
         ...g,
         ...saved,
-        category: saved.category || g.category || "other"
+        category: saved.category || g.category || "other",
+        image: safeImage(saved.image) || g.image
       };
     }),
     ...games.filter(g => !DEFAULT_GAMES.some(d => d.id === g.id))
