@@ -447,6 +447,36 @@ let storageRef=ref(storage,path);
 await uploadBytes(storageRef,file,{contentType:file.type});
 return await getDownloadURL(storageRef);
 }
+window.uploadGameCover = async function(gameId){
+  try {
+    const input = $("cover-" + gameId);
+    const file = input.files[0];
+
+    if (!file) {
+      toast("Сначала выбери картинку");
+      return;
+    }
+
+    const url = await uploadImage(
+      file,
+      "game-covers/" + gameId + "/cover-" + Date.now()
+    );
+
+    await setDoc(
+      doc(db, "games", gameId),
+      { image: url },
+      { merge: true }
+    );
+
+    await loadAll();
+    renderHome();
+    await window.adminTab("games", null);
+
+    toast("Обложка игры обновлена!");
+  } catch(e) {
+    toast("Ошибка загрузки: " + e.message);
+  }
+};
 window.saveProfile=async()=>{
 try{
 if(!user)throw Error("Войдите в аккаунт");
