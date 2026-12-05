@@ -351,17 +351,56 @@ async function loadAll(){
   renderHome();
 }
 function renderHome(){
-const list=allGames().filter(g=>(selectedCategory==="all"||g.category===selectedCategory)&&g.name.toLowerCase().includes(searchText));
-$("gamesGrid").innerHTML=list.map(g=>`<article class="game-card"><div class="game-cover">${safeImage(g.image)?`<img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy">`:""}<strong>${esc(g.name)}</strong></div><div class="game-footer"><span class="game-title-small">${esc(g.name)}</span><button class="select-btn" onclick="openGame('${esc(g.id)}')">Выбрать</button></div></article>`).join("")||"<p class='muted'>Игры не найдены.</p>";
-$("banners").innerHTML=banners.filter(b=>b.active!==false).map(b=>`<div class="banner"><b>${esc(b.title)}</b><p class="muted">${esc(b.text||"")}</p>${safeImage(b.image)?`<img src="${esc(b.image)}" alt="">`:""}</div>`).join("");
-$("tournaments").innerHTML=tournaments.filter(x=>x.active!==false).map(x=>`<div class="banner"><b>${esc(x.title)}</b><p>${esc(x.text||"")}</p></div>`).join("")||"<p class='muted'>Пока нет турниров.</p>";
-$("discounts").innerHTML=discounts.filter(x=>x.active!==false).map(x=>`<div class="banner"><b>${esc(x.title)}</b><p>${esc(x.text||"")}</p></div>`).join("")||"<p class='muted'>Пока нет скидок.</p>";
-$("reviewsList").innerHTML=reviews.slice(0,8).map(r=>`<div class="review-item"><div class="review-top"><b class="review-name">${esc(r.name||"Покупатель")}</b><span class="stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span></div><p class="review-text">${esc(r.text)}</p></div>`).join("")||"<p class='muted'>Пока нет отзывов.</p>";
-const avg=reviews.length?reviews.reduce((a,r)=>a+Number(r.rating||5),0)/reviews.length:0;
-$("averageRating").textContent=reviews.length?avg.toFixed(1)+"/5":"—";
-const top=leaderboard.filter(x=>x.visible!==false).sort((a,b)=>Number(b.amount||0)-Number(a.amount||0)).slice(0,10);
-$("leaderboard").innerHTML=top.map((x,i)=>`<div class="item-line"><b>${i+1}. ${esc(x.name||"Игрок")}</b><span>${money(x.amount)}</span></div>`).join("")||"Рейтинг пока не опубликован.";
-$("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+  const list = allGames().filter(g =>
+    (selectedCategory === "all" || g.category === selectedCategory) &&
+    g.name.toLowerCase().includes(searchText)
+  );
+
+  $("gamesGrid").innerHTML = list.map(g => `
+    <article class="game-card">
+      <div class="game-cover">
+        ${safeImage(g.image)
+          ? `<img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy">`
+          : `<span class="game-emoji">${esc(g.emoji || "🎮")}</span>`
+        }
+        <strong>${esc(g.name)}</strong>
+      </div>
+      <div class="game-footer">
+        <span class="game-title-small">${esc(g.name)}</span>
+        <button class="select-btn" onclick="openGame('${esc(g.id)}')">Выбрать</button>
+      </div>
+    </article>
+  `).join("") || "<p class='muted'>Игры не найдены.</p>";
+
+  $("banners").innerHTML = banners
+    .filter(b => b.active !== false)
+    .map(b => `
+      <div class="banner">
+        <b>${esc(b.title)}</b>
+        <p class="muted">${esc(b.text || "")}</p>
+        ${safeImage(b.image) ? `<img src="${esc(b.image)}" alt="">` : ""}
+      </div>
+    `).join("");
+
+  $("reviewsList").innerHTML = reviews.slice(0,8).map(r => `
+    <div class="review-item">
+      <div class="review-top">
+        <b class="review-name">${esc(r.name || "Покупатель")}</b>
+        <span class="stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span>
+      </div>
+      <p class="review-text">${esc(r.text)}</p>
+    </div>
+  `).join("") || "<p class='muted'>Пока нет отзывов.</p>";
+
+  const avg = reviews.length
+    ? reviews.reduce((a,r) => a + Number(r.rating || 5),0) / reviews.length
+    : 0;
+
+  $("averageRating").textContent = reviews.length
+    ? avg.toFixed(1) + "/5"
+    : "—";
+
+  $("cartCount").textContent = cart.reduce((a,x) => a + x.qty,0);
 }
 window.openGame=id=>{
 selectedGame=id;let g=allGames().find(x=>x.id===id);if(!g)return;
