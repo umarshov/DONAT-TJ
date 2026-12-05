@@ -41,8 +41,24 @@ textarea{min-height:75px;resize:vertical}
 .game-card{background:var(--card);border:1px solid #94a3b824;border-radius:15px;padding:9px;transition:.2s;min-width:0}
 .game-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 25px #0006}
 .game-cover{position:relative;aspect-ratio:3/3.7;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#16455b,#172432,#0d1720);margin-bottom:10px;display:grid;place-items:center}
-.game-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.game-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#091016e8,transparent 70%)}
+.game-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+.game-cover:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#091016e8,transparent 70%);
+  z-index:1;
+  pointer-events:none;
+}
+
 .game-cover strong{
   position:relative;
   z-index:2;
