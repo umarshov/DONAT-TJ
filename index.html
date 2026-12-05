@@ -576,9 +576,68 @@ if(tab==="categories"){
 c.innerHTML=`<h3>Добавить категорию для игры</h3><div class="form-grid"><div class="field"><label>Игра</label><select id="newCatGame">${allGames().map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select></div><div class="field"><label>Название категории</label><input id="newCatName" placeholder="Например, UC"></div></div><button class="btn primary" onclick="saveCategory()">Добавить категорию</button><h3 class="section-title">Категории</h3>${gameCategories.map(x=>`<div class="item-line"><div><b>${esc(x.name)}</b><p class="muted">${esc(x.gameId)}</p></div><button class="btn danger small" onclick="removeDoc('gameCategories','${esc(x.id)}')">Удалить</button></div>`).join("")||"<p class='muted'>Дополнительных категорий пока нет. Основные категории уже встроены в сайт.</p>"}`;
 }
 if(tab==="games"){
-c.innerHTML=`<h3>Добавить игру</h3><div class="form-grid"><div class="field"><label>ID игры (латиницей)</label><input id="gId"></div><div class="field"><label>Название</label><input id="gName"></div><div class="field"><label>Описание</label><input id="gDesc"></div><div class="field"><label>Категория</label><select id="gCat"><option value="shooters">Шутеры</option><option value="moba">MOBA</option><option value="rpg">RPG</option><option value="other">Другие</option></select></div><div class="field"><label>Ссылка на обложку</label><input id="gImage" placeholder="https://..."></div></div><button class="btn primary" onclick="saveGame()">Добавить игру</button><h3 class="section-title">Игры</h3>${allGames().map(g=>`<div class="item-line"><div><b>${esc(g.name)}</b><p class="muted">${esc(g.id)}</p></div><button class="btn small" onclick="editGame('${esc(g.id)}')">Изменить</button></div>`).join("")}<button class="btn" style="margin-top:12px" onclick="seedGames()">Сохранить 11 игр в Firebase</button>`;
+c.innerHTML=`
+<h3>Добавить игру</h3>
+<div class="form-grid">
+  <div class="field">
+    <label>ID игры</label>
+    <input id="gId">
+  </div>
+  <div class="field">
+    <label>Название</label>
+    <input id="gName">
+  </div>
+  <div class="field">
+    <label>Описание</label>
+    <input id="gDesc">
+  </div>
+  <div class="field">
+    <label>Категория</label>
+    <select id="gCat">
+      <option value="shooters">Шутеры</option>
+      <option value="moba">MOBA</option>
+      <option value="rpg">RPG</option>
+      <option value="other">Другие</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>Ссылка на обложку</label>
+    <input id="gImage" placeholder="https://...">
+  </div>
+</div>
+
+<button class="btn primary" onclick="saveGame()">Добавить игру</button>
+
+<h3 class="section-title">Управление обложками</h3>
+
+${allGames().map(g=>`
+<div class="item-line">
+  <div>
+    <b>${esc(g.name)}</b>
+    <p class="muted">${esc(g.id)}</p>
+    ${safeImage(g.image)
+      ? `<img src="${esc(g.image)}" style="width:100px;height:70px;object-fit:cover;border-radius:10px">`
+      : `<p>Нет обложки</p>`}
+  </div>
+  <div class="field">
+    <label>Выбрать новую обложку</label>
+    <input type="file" id="cover-${esc(g.id)}" accept="image/*">
+    <button class="btn primary small" onclick="uploadGameCover('${esc(g.id)}')">
+      Загрузить
+    </button>
+    <button class="btn small" onclick="editGame('${esc(g.id)}')">
+      Изменить игру
+    </button>
+  </div>
+</div>
+`).join("")}
+
+<button class="btn" style="margin-top:12px" onclick="seedGames()">
+Сохранить 11 игр в Firebase
+</button>`;
 }
 if(tab==="orders"){
+}
 await refreshAdmin();
 c.innerHTML="<h3>Все заказы</h3>"+(orders.map(o=>`<div class="panel" style="margin:12px 0"><b>${esc(o.email||"")}</b><p class="muted">Заказ ${esc(o.id)}</p><p>${(o.items||[]).map(x=>esc(x.name)+" × "+x.qty).join(", ")}</p><p>Игровой ID: ${esc(o.playerId||"—")}</p><p>Оплата: ${esc(o.payment||"—")} · ${money(o.total)}</p><div class="row"><select id="st_${esc(o.id)}"><option ${o.status==="Новый"?"selected":""}>Новый</option><option ${o.status==="В обработке"?"selected":""}>В обработке</option><option ${o.status==="Выполнен"?"selected":""}>Выполнен</option><option ${o.status==="Отклонён"?"selected":""}>Отклонён</option></select><button class="btn small" onclick="setStatus('${esc(o.id)}')">Сохранить статус</button></div></div>`).join("")||"<p class='muted'>Заказов пока нет.</p>");
 }
